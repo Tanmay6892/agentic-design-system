@@ -1,0 +1,8 @@
+@import '@fontsource/geist/400.css';
+@import '@fontsource/geist/500.css';
+@import '@fontsource/geist/600.css';
+@import '@fontsource/geist-mono/400.css';
+@import 'tailwindcss';
+@import '../dist/theme.css';
+
+body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
