@@ -1,0 +1,176 @@
+{
+  "button": {
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Use: all button sizes. Don't: override per screen.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "radius/control"
+        }
+      }
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Use: button side padding. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "space/control-x"
+        }
+      }
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Use: button top and bottom padding. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "space/control-y"
+        }
+      }
+    },
+    "min-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Use: every button. Don't: shrink below it.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/target-min"
+        }
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "Use: default button height. Don't: build height from padding alone.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/control-md"
+        }
+      }
+    }
+  },
+  "approval-gate": {
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "Use: the gate container. Don't: style it as a toast.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "radius/surface"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Use: inside the gate. Don't: compress to fit more content.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "space/surface-padding"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Use: between action, impact, reversibility and buttons. Don't: separate the buttons from the statement.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "space/stack-gap"
+        }
+      }
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 512,
+        "unit": "px"
+      },
+      "$description": "Use: the gate container. Don't: use for data tables.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/measure"
+        }
+      }
+    }
+  },
+  "run-status": {
+    "gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Use: between status icon and label. Don't: show colour without a label.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "space/inline-gap"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Use: status chip. Don't: use for the run panel.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "radius/control"
+        }
+      }
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Use: status icon. Don't: omit the text label.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/icon"
+        }
+      }
+    }
+  }
+}
