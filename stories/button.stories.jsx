@@ -57,3 +57,20 @@ export const WithIcons = () => (
     <Button asChild variant="link"><a href="#docs">Link as button</a></Button>
   </div>
 );
+
+export const EdgeCases = () => (
+  <>
+    <div className={row}>
+      <Button>Continue <ArrowRight aria-hidden="true" /></Button>
+      <Button loading>Continue <ArrowRight aria-hidden="true" /></Button>
+    </div>
+    <div className={row}>
+      <Button asChild disabled><a href="#approve">Disabled link</a></Button>
+    </div>
+    <div className={row}>
+      <Button className="type-body">className replaces type style</Button>
+      <Button className="h-control-lg">className replaces height</Button>
+      <Button className="text-lg">className replaces size</Button>
+    </div>
+  </>
+);

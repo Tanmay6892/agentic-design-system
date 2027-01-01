@@ -69,6 +69,20 @@
           "targetVariableName": "size/control-md"
         }
       }
+    },
+    "link-underline-offset": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Use: gap between a link button's label and its underline. Don't: set to 0.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "space/1"
+        }
+      }
     }
   },
   "approval-gate": {
