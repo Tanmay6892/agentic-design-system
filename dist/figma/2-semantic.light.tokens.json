@@ -919,6 +919,26 @@
       }
     }
   },
+  "overlay": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0394,
+        0.0394,
+        0.0394
+      ],
+      "alpha": 1,
+      "hex": "#0a0a0a"
+    },
+    "$description": "Use: the scrim behind a modal, with opacity.scrim. Don't: use as a surface or text colour.",
+    "$extensions": {
+      "com.figma.aliasData": {
+        "targetVariableSetName": "Primitives",
+        "targetVariableName": "color/neutral/950"
+      }
+    }
+  },
   "space": {
     "control-x": {
       "$type": "dimension",

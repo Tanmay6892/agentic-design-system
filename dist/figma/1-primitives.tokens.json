@@ -559,6 +559,14 @@
         "unit": "px"
       },
       "$description": "0px. Sharp corner."
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Use: boxes of 16px and smaller, such as checkboxes. Don't: use on controls with text."
     }
   },
   "space": {
@@ -847,6 +855,11 @@
       "$type": "number",
       "$value": 50,
       "$description": "Use: disabled controls, with the disabled attribute. Don't: use to de-emphasise readable text."
+    },
+    "scrim": {
+      "$type": "number",
+      "$value": 60,
+      "$description": "Use: the dimming layer behind a modal. Don't: use on content."
     }
   },
   "size": {
