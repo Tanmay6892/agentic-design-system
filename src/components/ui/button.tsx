@@ -1,45 +1,12 @@
-// Adapted from shadcn/ui Button (MIT). Every value comes from a design token.
+'use client';
+
+// Adapted from shadcn/ui Button (MIT). Every style value comes from a design token.
 import * as React from 'react';
-import { cva, type VariantProps } from 'class-variance-authority';
-import { cn } from 'cn';
+import type { VariantProps } from 'class-variance-authority';
 import { LoaderCircle } from 'lucide-react';
 import { Slot } from 'radix-ui';
-
-const buttonVariants = cva(
-  [
-    'inline-flex shrink-0 items-center justify-center gap-inline-gap whitespace-nowrap select-none',
-    'rounded-(--button-radius) border-(length:--border-width-default) border-transparent',
-    'min-h-(--button-min-height) type-label transition-feedback',
-    'disabled:pointer-events-none disabled:opacity-disabled',
-    'aria-busy:cursor-progress',
-    '[&_svg]:pointer-events-none [&_svg]:size-(--size-icon) [&_svg]:shrink-0',
-  ],
-  {
-    variants: {
-      variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-primary-hover',
-        // `input`, not `border`: the outline is what identifies the control (3:1).
-        outline: 'border-input bg-background text-foreground hover:bg-accent hover:text-accent-foreground aria-expanded:bg-accent',
-        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary-hover',
-        ghost: 'text-foreground hover:bg-accent hover:text-accent-foreground aria-expanded:bg-accent',
-        destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive-hover',
-        link: 'text-link underline underline-offset-4 hover:decoration-(length:--border-width-focus)',
-      },
-      size: {
-        // xs is the 24px minimum hit area (a minimum, so it grows with text size). Not for approval actions.
-        xs: 'px-(--button-padding-x) type-caption',
-        sm: 'h-(--size-control-sm) px-(--button-padding-x) py-(--button-padding-y)',
-        default: 'h-(--button-height) px-(--button-padding-x) py-(--button-padding-y)',
-        lg: 'h-(--size-control-lg) px-(--button-padding-x) py-(--button-padding-y)',
-        'icon-xs': 'min-w-(--button-min-height)',
-        'icon-sm': 'size-(--size-control-sm)',
-        icon: 'size-(--button-height)',
-        'icon-lg': 'size-(--size-control-lg)',
-      },
-    },
-    defaultVariants: { variant: 'default', size: 'default' },
-  },
-);
+import { cn } from '../../lib/cn';
+import { buttonVariants } from './button-variants';
 
 type ButtonProps = React.ComponentProps<'button'> &
   VariantProps<typeof buttonVariants> & {
@@ -48,20 +15,30 @@ type ButtonProps = React.ComponentProps<'button'> &
     loading?: boolean;
   };
 
-function Button({ className, variant = 'default', size = 'default', asChild = false, loading = false, onClick, children, ...props }: ButtonProps) {
+function Button({ className, variant = 'default', size = 'default', asChild = false, loading = false, onClick, onClickCapture, tabIndex, children, ...props }: ButtonProps) {
   const Comp = asChild ? Slot.Root : 'button';
   const busy = loading && !asChild;
   const iconOnly = size?.startsWith('icon');
+  // A link ignores the disabled attribute, so block and announce it ourselves.
+  const disabledChild = asChild && Boolean(props.disabled);
 
   return (
     <Comp
       data-slot="button"
       data-variant={variant}
       data-size={size}
+      data-disabled={disabledChild || undefined}
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
-      aria-busy={busy || undefined}
-      aria-disabled={busy || props['aria-disabled']}
+      tabIndex={disabledChild ? -1 : tabIndex}
+      aria-busy={busy || props['aria-busy']}
+      aria-disabled={busy || disabledChild || props['aria-disabled']}
+      onClickCapture={(event: React.MouseEvent<HTMLButtonElement>) => {
+        if (disabledChild) {
+          event.preventDefault();
+          event.stopPropagation();
+        } else onClickCapture?.(event);
+      }}
       onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
         if (busy) event.preventDefault();
         else onClick?.(event);
@@ -69,7 +46,7 @@ function Button({ className, variant = 'default', size = 'default', asChild = fa
     >
       {busy ? (
         <>
-          <LoaderCircle aria-hidden="true" className="animate-spin motion-reduce:animate-none" />
+          <LoaderCircle data-slot="spinner" aria-hidden="true" className="animate-spin motion-reduce:animate-none" />
           {iconOnly ? null : children}
         </>
       ) : (
