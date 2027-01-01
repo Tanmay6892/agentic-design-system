@@ -56,6 +56,8 @@ const mode=m=>all.filter(x=>x.path[0]==='semantic'&&x.path[1]===m);
 const radiusBase=line('radius',ref('{radius.lg}'));
 const isTw=x=>['font','text','leading','tracking','shadow','ease','breakpoint'].includes(x.path[0]);
 let css=`@theme static {\n${prims.filter(isTw).flatMap(decl).join('\n')}\n}\n\n:root {\n${[...prims.filter(x=>!isTw(x)),...upper,...mode('light')].flatMap(decl).concat(radiusBase).join('\n')}\n}\n\n.dark {\n${mode('dark').flatMap(decl).join('\n')}\n}\n`;
+// Class-based dark mode, so `dark:` utilities (used by shadcn components) follow .dark.
+css=`@custom-variant dark (&:is(.dark *));\n`+css;
 css+=`\n@theme inline {\n${names.map(k=>line('color-'+k,`var(--${k})`)).join('\n')}\n${entries(t.radius).filter(([k])=>k!=='base').map(([k])=>line('radius-'+k,`var(--radius-step-${k})`)).join('\n')}\n}\n`;
 css+=`\n@media (prefers-reduced-motion: reduce) {\n  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; }\n}\n`;
 // semantic space, radius and type as Tailwind utilities (px-control-x, rounded-control, type-body)
