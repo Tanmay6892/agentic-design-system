@@ -46,6 +46,7 @@
       "radius-lg": "var(--radius-step-lg)",
       "radius-xl": "var(--radius-step-xl)",
       "radius-none": "var(--radius-step-none)",
+      "radius-xs": "var(--radius-step-xs)",
       "radius": "10px"
     },
     "light": {
@@ -94,7 +95,8 @@
       "primary-hover": "oklch(0.371 0 0)",
       "destructive-hover": "oklch(0.444 0.177 26.9)",
       "secondary-hover": "oklch(0.922 0 0)",
-      "link": "oklch(0.48 0.17 262)"
+      "link": "oklch(0.48 0.17 262)",
+      "overlay": "oklch(0.145 0 0)"
     },
     "dark": {
       "background": "oklch(0.145 0 0)",
@@ -142,7 +144,8 @@
       "primary-hover": "oklch(0.87 0 0)",
       "destructive-hover": "oklch(0.808 0.109 19.6)",
       "secondary-hover": "oklch(0.371 0 0)",
-      "link": "oklch(0.8 0.1 252)"
+      "link": "oklch(0.8 0.1 252)",
+      "overlay": "oklch(0.145 0 0)"
     }
   },
   "css": {
@@ -189,6 +192,7 @@
         "--radius-step-lg": "10px",
         "--radius-step-xl": "14px",
         "--radius-step-none": "0px",
+        "--radius-step-xs": "4px",
         "--space-1": "4px",
         "--space-2": "8px",
         "--space-3": "12px",
@@ -208,6 +212,7 @@
         "--z-modal": "50",
         "--z-toast": "60",
         "--opacity-disabled": "0.5",
+        "--opacity-scrim": "0.6",
         "--size-icon": "1rem",
         "--size-target-min": "24px",
         "--size-measure": "512px",
@@ -275,7 +280,26 @@
         "--approval-gate-max-width": "var(--size-measure)",
         "--run-status-gap": "var(--space-inline-gap)",
         "--run-status-radius": "var(--radius-control)",
-        "--run-status-icon-size": "var(--size-icon)"
+        "--run-status-icon-size": "var(--size-icon)",
+        "--input-radius": "var(--radius-control)",
+        "--input-padding-x": "var(--space-control-x)",
+        "--input-padding-y": "var(--space-control-y)",
+        "--input-height": "var(--size-control-md)",
+        "--checkbox-radius": "var(--radius-step-xs)",
+        "--checkbox-size": "var(--size-icon)",
+        "--checkbox-hit-padding": "var(--space-1)",
+        "--badge-radius": "var(--radius-control)",
+        "--badge-padding-x": "var(--space-2)",
+        "--badge-min-height": "var(--size-target-min)",
+        "--card-radius": "var(--radius-surface)",
+        "--card-padding": "var(--space-surface-padding)",
+        "--card-padding-sm": "var(--space-stack-gap)",
+        "--card-gap": "var(--space-stack-gap)",
+        "--dialog-radius": "var(--radius-overlay)",
+        "--dialog-padding": "var(--space-surface-padding)",
+        "--dialog-gap": "var(--space-stack-gap)",
+        "--dialog-max-width": "var(--size-measure)",
+        "--dialog-scrim-opacity": "var(--opacity-scrim)"
       },
       "[data-shape=\"sharp\"]": {
         "--radius-step-sm": "0px",
@@ -297,7 +321,12 @@
         "--radius-4xl": "0px",
         "--button-radius": "0px",
         "--approval-gate-radius": "0px",
-        "--run-status-radius": "0px"
+        "--run-status-radius": "0px",
+        "--input-radius": "0px",
+        "--checkbox-radius": "0px",
+        "--badge-radius": "0px",
+        "--card-radius": "0px",
+        "--dialog-radius": "0px"
       },
       ":focus-visible": {
         "outline": "var(--border-width-focus) solid var(--ring)",
