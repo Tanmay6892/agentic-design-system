@@ -14,7 +14,7 @@ export default {
   initialGlobals: { theme: 'light', shape: 'round' },
   parameters: {
     layout: 'fullscreen',
-    options: { storySort: { order: ['Foundations', 'Patterns'] } },
+    options: { storySort: { order: ['Foundations', 'Components', 'Patterns'] } },
   },
   decorators: [
     (Story, { globals }) => {
