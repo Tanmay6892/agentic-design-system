@@ -974,6 +974,14 @@
         "unit": "px"
       },
       "$description": "Primitive size. Use: narrowest horizontal file chip. Don't: squeeze a file name below it."
+    },
+    "avatar-sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Smallest avatar, 24px, for dense lists and stacks. Scales with text."
     }
   }
 }
