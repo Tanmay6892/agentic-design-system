@@ -982,6 +982,22 @@
         "unit": "px"
       },
       "$description": "Smallest avatar, 24px, for dense lists and stacks. Scales with text."
+    },
+    "sidebar": {
+      "$type": "dimension",
+      "$value": {
+        "value": 256,
+        "unit": "px"
+      },
+      "$description": "Use: expanded app sidebar. Don't: use for a detail panel."
+    },
+    "sidebar-icon": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Use: sidebar collapsed to icons. Don't: put text in it."
     }
   }
 }

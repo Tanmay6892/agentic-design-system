@@ -52,6 +52,16 @@ Foundations for products where people supervise AI agents.
 | A value or range picked by feel | Slider |
 | Where a page sits | Breadcrumb |
 | Pages of records | Pagination |
+| An app's main navigation | Sidebar |
+| Top level links with panels | NavigationMenu |
+| Persistent menus in an editor | Menubar |
+| Right click or long press shortcuts | ContextMenu |
+| A hover preview of a link | HoverCard |
+| A bounded scrolling region | ScrollArea |
+| Media that keeps its shape | AspectRatio |
+| The system's own picker | NativeSelect |
+| A one-time code | InputOTP |
+| A swipeable panel on touch screens | Drawer |
 
 ## Content
 Say what the agent will do, what it affects and whether it can be undone. For example: "Delete 12 draft records. This can't be undone."

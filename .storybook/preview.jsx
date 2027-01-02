@@ -17,7 +17,7 @@ export default {
     options: { storySort: { order: ['Guidelines', 'Foundations', 'Components', 'Patterns'] } },
   },
   decorators: [
-    (Story, { globals, viewMode }) => {
+    (Story, { globals, viewMode, parameters }) => {
       useEffect(() => {
         const root = document.documentElement;
         root.classList.toggle('dark', globals.theme === 'dark');
@@ -25,9 +25,10 @@ export default {
         else delete root.dataset.shape;
       }, [globals.theme, globals.shape]);
       // A docs page holds many stories, so only the canvas gets a main landmark.
-      const Root = viewMode === 'docs' ? 'div' : 'main';
+      // An app shell story brings its own main.
+      const Root = viewMode === 'docs' || parameters.ownMain ? 'div' : 'main';
       return (
-        <Root className="bg-background text-foreground p-surface-padding flex flex-col gap-section-gap" style={{ minHeight: viewMode === 'docs' ? undefined : '100vh' }}>
+        <Root className={`bg-background text-foreground flex flex-col gap-section-gap ${parameters.ownMain ? '' : 'p-surface-padding'}`} style={{ minHeight: viewMode === 'docs' ? undefined : '100vh' }}>
           <Story />
         </Root>
       );
