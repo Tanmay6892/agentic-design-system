@@ -23,3 +23,17 @@ export const States = () => (
     <FieldError id="c6-error">Confirm before you continue.</FieldError>
   </div>
 );
+
+export const Matrix = () => (
+  <div className="flex flex-col gap-stack-gap">
+    {[false, true, 'indeterminate'].flatMap((checked) => [['default', {}], ['disabled', { disabled: true }], ['invalid', { 'aria-invalid': true }]].map(([name, p]) => {
+      const id = `m-${String(checked)}-${name}`;
+      return (
+        <Field key={id} orientation="horizontal" data-disabled={p.disabled || undefined}>
+          <Checkbox id={id} defaultChecked={checked} {...p} />
+          <FieldLabel htmlFor={id}>{checked === true ? 'Checked' : checked || 'Unchecked'}, {name}</FieldLabel>
+        </Field>
+      );
+    }))}
+  </div>
+);

@@ -17,7 +17,11 @@ function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxP
         'after:absolute after:inset-[calc(-1*var(--checkbox-hit-padding))]',
         'data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground',
         'data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground',
-        'aria-invalid:border-destructive disabled:cursor-not-allowed disabled:opacity-disabled',
+        'enabled:hover:border-muted-foreground enabled:data-[state=checked]:hover:bg-primary-hover enabled:data-[state=indeterminate]:hover:bg-primary-hover',
+        'aria-invalid:border-destructive aria-invalid:enabled:hover:border-destructive',
+        'aria-invalid:data-[state=checked]:border-destructive aria-invalid:data-[state=checked]:bg-destructive aria-invalid:data-[state=checked]:text-destructive-foreground aria-invalid:enabled:data-[state=checked]:hover:bg-destructive-hover',
+        'aria-invalid:data-[state=indeterminate]:border-destructive aria-invalid:data-[state=indeterminate]:bg-destructive aria-invalid:data-[state=indeterminate]:text-destructive-foreground aria-invalid:enabled:data-[state=indeterminate]:hover:bg-destructive-hover',
+        'disabled:cursor-not-allowed disabled:opacity-disabled',
         className,
       )}
       {...props}

@@ -1,3 +1,4 @@
+import { LoaderCircle } from 'lucide-react';
 import { Field, FieldDescription, FieldError, FieldLabel } from '../src/components/ui/field';
 import { Input } from '../src/components/ui/input';
 
@@ -25,6 +26,32 @@ export const States = () => (
     <Field>
       <FieldLabel htmlFor="file">Instructions file</FieldLabel>
       <Input id="file" type="file" />
+    </Field>
+  </div>
+);
+
+export const Sizes = () => (
+  <div className={col} style={box}>
+    {['sm', 'default', 'lg'].map((s) => <Input key={s} size={s} aria-label={`Size ${s}`} placeholder={`Size ${s}`} />)}
+  </div>
+);
+
+export const ReadOnlyRequiredChecking = () => (
+  <div className={col} style={box}>
+    <Field>
+      <FieldLabel htmlFor="key">Run ID</FieldLabel>
+      <Input id="key" defaultValue="run-8812" readOnly />
+    </Field>
+    <Field>
+      <FieldLabel htmlFor="owner" required>Owner</FieldLabel>
+      <Input id="owner" required />
+    </Field>
+    <Field>
+      <FieldLabel htmlFor="check">Agent name</FieldLabel>
+      <Input id="check" defaultValue="Invoice reconciler" aria-describedby="check-status" />
+      <FieldDescription id="check-status" role="status" className="flex items-center gap-inline-gap">
+        <LoaderCircle aria-hidden="true" className="size-icon animate-spin motion-reduce:animate-none" /> Checking the name…
+      </FieldDescription>
     </Field>
   </div>
 );

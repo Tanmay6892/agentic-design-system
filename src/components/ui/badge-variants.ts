@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority';
 
 export const badgeVariants = cva(
   [
-    'inline-flex w-fit max-w-full shrink-0 items-center justify-center gap-inline-gap whitespace-nowrap',
+    'inline-flex w-fit max-w-full shrink-0 items-center justify-center gap-inline-gap text-center wrap-break-word',
     'min-h-(--badge-min-height) px-(--badge-padding-x) rounded-(--badge-radius) type-caption transition-feedback',
     'border-(length:--border-width-default) border-transparent',
     '[&>svg]:pointer-events-none [&>svg]:size-(--size-icon) [&>svg]:shrink-0',

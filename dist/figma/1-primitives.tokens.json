@@ -567,6 +567,14 @@
         "unit": "px"
       },
       "$description": "Use: boxes of 16px and smaller, such as checkboxes. Don't: use on controls with text."
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
+      "$description": "Use: pill tracks and thumbs, such as a switch. Don't: use on buttons or cards."
     }
   },
   "space": {
@@ -910,6 +918,38 @@
         "unit": "px"
       },
       "$description": "Large control height. Use: primary or approval actions that need more presence. Don't: use in tables."
+    },
+    "switch-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "Primitive size. Use: switch track width. Don't: stretch it to fit a label."
+    },
+    "switch-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Primitive size. Use: switch track height. Don't: size it without the thumb."
+    },
+    "textarea-min": {
+      "$type": "dimension",
+      "$value": {
+        "value": 80,
+        "unit": "px"
+      },
+      "$description": "Primitive size. Use: smallest multi-line field, about three lines. Don't: use for single-line input."
+    },
+    "listbox-max": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Primitive size. Use: tallest option list before it scrolls. Don't: use for page panels."
     }
   }
 }

@@ -15,6 +15,7 @@
     "@fontsource/geist": "^6.0.2",
     "@fontsource/geist-mono": "^6.0.2",
     "@storybook/addon-a11y": "^11.1.2",
+    "@storybook/addon-docs": "^11.1.2",
     "@storybook/react-vite": "^11.1.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",

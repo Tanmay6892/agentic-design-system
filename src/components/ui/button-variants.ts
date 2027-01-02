@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority';
 
 export const buttonVariants = cva(
   [
-    'inline-flex shrink-0 items-center justify-center gap-inline-gap whitespace-nowrap select-none',
+    'inline-flex shrink-0 items-center justify-center gap-inline-gap max-w-full text-center select-none',
     'rounded-(--button-radius) border-(length:--border-width-default) border-transparent',
     'min-h-(--button-min-height) transition-feedback',
     'disabled:pointer-events-none disabled:opacity-disabled',
@@ -28,9 +28,9 @@ export const buttonVariants = cva(
       size: {
         // xs is the 24px minimum hit area (a minimum, so it grows with text size). Not for approval actions.
         xs: 'px-(--button-padding-x) type-caption',
-        sm: 'type-label h-(--size-control-sm) px-(--button-padding-x) py-(--button-padding-y)',
-        default: 'type-label h-(--button-height) px-(--button-padding-x) py-(--button-padding-y)',
-        lg: 'type-label h-(--size-control-lg) px-(--button-padding-x) py-(--button-padding-y)',
+        sm: 'type-label min-h-(--size-control-sm) px-(--button-padding-x) py-(--button-padding-y)',
+        default: 'type-label min-h-(--button-height) px-(--button-padding-x) py-(--button-padding-y)',
+        lg: 'type-label min-h-(--size-control-lg) px-(--button-padding-x) py-(--button-padding-y)',
         'icon-xs': 'type-label min-w-(--button-min-height)',
         'icon-sm': 'type-label size-(--size-control-sm)',
         icon: 'type-label size-(--button-height)',

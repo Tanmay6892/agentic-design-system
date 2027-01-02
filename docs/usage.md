@@ -1,0 +1,27 @@
+# Using this system
+
+Foundations for products where people supervise AI agents.
+
+## Principles
+- **Visible agency.** `agent` marks what the machine wrote or is doing, never decoration and never the only signal.
+- **Consequence before action.** `warning` asks for review; `destructive` marks what cannot be undone.
+- **Calm surfaces.** Neutrals carry the interface, so status colour means something.
+
+## Choosing a component
+| Need | Use |
+| --- | --- |
+| Do something | Button |
+| One line of text, several lines | Input, Textarea |
+| One of a list | Select |
+| Yes or no on submit, setting applied at once | Checkbox, Switch |
+| Label a state | Badge |
+| State of an agent run | RunStatus |
+| Hold an action for a person | ApprovalGate |
+| Block the page for a short task | Dialog |
+| Group one object | Card |
+
+## Content
+Say what the agent will do, what it affects and whether it can be undone. For example: "Delete 12 draft records. This can't be undone."
+
+## Theming
+Add `.dark` on the root for dark mode and `data-shape="sharp"` for square corners. Use semantic or component tokens, never raw values.

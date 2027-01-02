@@ -2,8 +2,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default {
   framework: '@storybook/react-vite',
-  stories: ['../stories/**/*.stories.jsx'],
-  addons: ['@storybook/addon-a11y'],
+  stories: ['../stories/**/*.mdx', '../stories/**/*.stories.jsx'],
+  addons: ['@storybook/addon-a11y', '@storybook/addon-docs'],
   core: { disableTelemetry: true },
   viteFinal: (config) => ({ ...config, plugins: [...(config.plugins ?? []), tailwindcss()] }),
 };

@@ -21,8 +21,14 @@ function Field({ className, orientation = 'vertical', ...props }: React.Componen
   );
 }
 
-function FieldLabel({ className, ...props }: React.ComponentProps<typeof Label>) {
-  return <Label data-slot="field-label" className={cn('w-fit', className)} {...props} />;
+/** `required` only shows the text. Set `required` on the control too. */
+function FieldLabel({ className, required, children, ...props }: React.ComponentProps<typeof Label> & { required?: boolean }) {
+  return (
+    <Label data-slot="field-label" className={cn('w-fit', className)} {...props}>
+      {children}
+      {required && <span aria-hidden="true" className="text-muted-foreground">(required)</span>}
+    </Label>
+  );
 }
 
 /** Give it an id and point the control's aria-describedby at it. */
