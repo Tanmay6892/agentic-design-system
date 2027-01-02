@@ -14,7 +14,7 @@ function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxP
         'group/checkbox peer relative inline-flex shrink-0 items-center justify-center size-(--checkbox-size)',
         'rounded-(--checkbox-radius) border-(length:--border-width-default) border-input bg-background transition-feedback',
         // invisible extra hit area: 16px box, 24px target
-        'after:absolute after:inset-[calc(-1*var(--checkbox-hit-padding))]',
+        'after:absolute after:inset-[calc(-1*(var(--checkbox-hit-padding)+var(--border-width-default)))]',
         'data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground',
         'data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground',
         'enabled:hover:border-muted-foreground enabled:data-[state=checked]:hover:bg-primary-hover enabled:data-[state=indeterminate]:hover:bg-primary-hover',

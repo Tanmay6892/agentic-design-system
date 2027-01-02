@@ -17,7 +17,7 @@ function RadioGroupItem({ className, ...props }: React.ComponentProps<typeof Rad
         'group/radio peer relative inline-flex shrink-0 items-center justify-center size-(--radio-size)',
         // always round, also in sharp mode, so it never reads as a checkbox
         'rounded-full border-(length:--border-width-default) border-input bg-background transition-feedback',
-        'after:absolute after:inset-[calc(-1*var(--radio-hit-padding))]',
+        'after:absolute after:inset-[calc(-1*(var(--radio-hit-padding)+var(--border-width-default)))]',
         'data-[state=checked]:border-primary enabled:hover:border-muted-foreground enabled:data-[state=checked]:hover:border-primary-hover',
         'aria-invalid:border-destructive aria-invalid:enabled:hover:border-destructive',
         'aria-invalid:data-[state=checked]:border-destructive aria-invalid:enabled:data-[state=checked]:hover:border-destructive',

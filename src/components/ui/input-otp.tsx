@@ -14,7 +14,7 @@ function InputOTP({ className, containerClassName, ...props }: React.ComponentPr
       containerClassName={cn('flex w-full max-w-fit items-center gap-inline-gap has-disabled:opacity-disabled', containerClassName)}
       spellCheck={false}
       // the slots show focus; the real field is invisible
-      className={cn('disabled:cursor-not-allowed focus-visible:outline-hidden!', className)}
+      className={cn('forced-color-adjust-none disabled:cursor-not-allowed focus-visible:outline-hidden!', className)}
       {...props}
     />
   );

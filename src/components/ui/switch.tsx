@@ -18,7 +18,7 @@ function Switch({ className, loading = false, onClick, ...props }: SwitchProps) 
       className={cn(
         'group/switch peer relative inline-flex shrink-0 items-center w-(--switch-width) h-(--switch-height)',
         'rounded-(--switch-radius) border-(length:--border-width-focus) border-transparent bg-input transition-feedback',
-        'after:absolute after:inset-[calc(-1*var(--switch-hit-padding))]',
+        'after:absolute after:inset-[calc(-1*(var(--switch-hit-padding)+var(--border-width-default)))]',
         'enabled:hover:bg-muted-foreground data-[state=checked]:bg-primary enabled:data-[state=checked]:hover:bg-primary-hover',
         'forced-colors:data-[state=checked]:forced-color-adjust-none forced-colors:data-[state=checked]:bg-[Highlight] forced-colors:focus-visible:outline-[CanvasText]',
         'disabled:cursor-not-allowed disabled:opacity-disabled aria-busy:cursor-progress',

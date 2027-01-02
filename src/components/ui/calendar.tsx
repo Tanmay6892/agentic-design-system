@@ -39,8 +39,8 @@ function Calendar({ className, classNames, showOutsideDays = true, captionLayout
         caption_label: cn('type-label flex items-center gap-inline-gap select-none [&>svg]:size-(--size-icon) [&>svg]:text-muted-foreground', defaults.caption_label),
         dropdowns: cn('flex min-h-(--size-control-sm) flex-wrap items-center justify-center gap-inline-gap type-label', defaults.dropdowns),
         // the real select is invisible on top of its label, so the wrapper shows focus
-        dropdown_root: cn('relative rounded-(--calendar-cell-radius) border-(length:--border-width-default) border-input px-inline-gap has-[select:focus-visible]:outline-(length:--border-width-focus) has-[select:focus-visible]:outline-offset-(--border-width-focus-offset) has-[select:focus-visible]:outline-ring has-[select:focus-visible]:outline-solid', defaults.dropdown_root),
-        dropdown: cn('absolute inset-0 cursor-pointer bg-popover opacity-0', defaults.dropdown),
+        dropdown_root: cn('relative flex min-h-(--size-target-min) items-center rounded-(--calendar-cell-radius) border-(length:--border-width-default) border-input px-inline-gap has-[select:focus-visible]:outline-(length:--border-width-focus) has-[select:focus-visible]:outline-offset-(--border-width-focus-offset) has-[select:focus-visible]:outline-ring has-[select:focus-visible]:outline-solid', defaults.dropdown_root),
+        dropdown: cn('absolute inset-[calc(-1*var(--border-width-default))] cursor-pointer bg-popover opacity-0', defaults.dropdown),
         month_grid: cn('w-full border-collapse', defaults.month_grid),
         weekdays: cn('flex', defaults.weekdays),
         weekday: cn('type-caption min-w-0 flex-1 text-center text-muted-foreground select-none', defaults.weekday),

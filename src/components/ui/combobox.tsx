@@ -142,7 +142,7 @@ function ComboboxChip({ className, children, showRemove = true, removeLabel, ...
 }
 
 function ComboboxChipsInput({ className, ...props }: Omit<React.ComponentProps<typeof Primitive.Input>, 'className'> & { className?: string }) {
-  return <Primitive.Input data-slot="combobox-chip-input" data-combobox="" className={cn('min-w-[min(var(--size-chip-min),100%)] flex-1 border-0 bg-transparent px-inline-gap type-body md:type-body-dense placeholder:text-muted-foreground focus-visible:outline-hidden!', className)} {...props} />;
+  return <Primitive.Input data-slot="combobox-chip-input" data-combobox="" className={cn('min-w-[min(var(--size-chip-min),100%)] min-h-(--size-target-min) flex-1 border-0 bg-transparent px-inline-gap type-body md:type-body-dense placeholder:text-muted-foreground focus-visible:outline-hidden!', className)} {...props} />;
 }
 
 function useComboboxAnchor() {

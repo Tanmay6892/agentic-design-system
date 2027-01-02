@@ -68,8 +68,13 @@ function CommandList({ className, ...props }: React.ComponentProps<typeof Primit
   return <Primitive.List data-slot="command-list" className={cn('max-h-(--command-list-max-height) overflow-x-hidden overflow-y-auto', className)} {...props} />;
 }
 
-function CommandEmpty({ className, ...props }: React.ComponentProps<typeof Primitive.Empty>) {
-  return <Primitive.Empty data-slot="command-empty" className={cn('p-stack-gap text-center type-body-dense text-muted-foreground', className)} {...props} />;
+function CommandEmpty({ className, children, ...props }: React.ComponentProps<typeof Primitive.Empty>) {
+  return (
+    <Primitive.Empty data-slot="command-empty" className={cn('p-stack-gap text-center type-body-dense text-muted-foreground', className)} {...props}>
+      {/* A listbox needs an option: without one the message can be skipped by assistive technology. */}
+      <div role="option" aria-disabled="true" aria-selected="false">{children}</div>
+    </Primitive.Empty>
+  );
 }
 
 function CommandLoading({ className, ...props }: React.ComponentProps<typeof Primitive.Loading>) {

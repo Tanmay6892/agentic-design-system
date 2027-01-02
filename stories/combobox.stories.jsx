@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { Combobox, ComboboxChip, ComboboxChips, ComboboxChipsInput, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, ComboboxValue, useComboboxAnchor } from '../src/components/ui/combobox';
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '../src/components/ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '../src/components/ui/dialog';
 import { Button } from '../src/components/ui/button';
 
 export default { title: 'Components/Combobox', component: Combobox };
@@ -55,8 +55,10 @@ export const InDialog = () => (
   <Dialog>
     <DialogTrigger asChild><Button variant="outline">Assign vendor</Button></DialogTrigger>
     <DialogContent>
-      <DialogTitle>Assign vendor</DialogTitle>
-      <DialogDescription>Used for this run only.</DialogDescription>
+      <DialogHeader>
+        <DialogTitle>Assign vendor</DialogTitle>
+        <DialogDescription>Used for this run only.</DialogDescription>
+      </DialogHeader>
       {field({ id: 'vendor-dialog' })}
     </DialogContent>
   </Dialog>
