@@ -103,6 +103,8 @@
   --size-tile: 6rem;
   --size-chip-min: 10rem;
   --size-avatar-sm: 1.5rem;
+  --size-sidebar: 16rem;
+  --size-sidebar-icon: 3rem;
   --space-control-x: var(--space-3);
   --space-control-y: var(--space-1);
   --space-inline-gap: var(--space-2);
@@ -320,6 +322,35 @@
   --slider-min-length: var(--size-chip-min);
   --breadcrumb-gap: var(--space-inline-gap);
   --pagination-gap: var(--space-1);
+  --sidebar-width: var(--size-sidebar);
+  --sidebar-width-icon: var(--size-sidebar-icon);
+  --sidebar-padding: var(--space-2);
+  --sidebar-radius: var(--radius-control);
+  --sidebar-item-height: var(--size-control-sm);
+  --sidebar-item-height-lg: var(--size-control-lg);
+  --navigation-menu-radius: var(--radius-control);
+  --navigation-menu-item-height: var(--size-control-md);
+  --navigation-menu-padding: var(--space-2);
+  --navigation-menu-width: var(--size-narrow);
+  --menubar-radius: var(--radius-control);
+  --menubar-padding: var(--space-1);
+  --menubar-item-height: var(--size-control-sm);
+  --hover-card-radius: var(--radius-overlay);
+  --hover-card-padding: var(--space-stack-gap);
+  --hover-card-width: var(--size-narrow);
+  --scroll-area-bar-size: var(--space-3);
+  --native-select-radius: var(--radius-control);
+  --native-select-height: var(--size-control-md);
+  --native-select-padding-x: var(--space-control-x);
+  --input-otp-radius: var(--radius-control);
+  --input-otp-slot-size: var(--size-control-lg);
+  --drawer-radius: var(--radius-overlay);
+  --drawer-padding: var(--space-surface-padding);
+  --drawer-gap: var(--space-stack-gap);
+  --drawer-size: var(--size-narrow);
+  --drawer-handle-width: var(--size-control-lg);
+  --drawer-handle-height: var(--space-1);
+  --drawer-scrim-opacity: var(--opacity-scrim);
   --background: var(--palette-neutral-0);
   --foreground: var(--palette-neutral-950);
   --card: var(--palette-neutral-0);
@@ -474,6 +505,13 @@
   --item-radius: 0px;
   --input-group-radius: 0px;
   --toggle-radius: 0px;
+  --sidebar-radius: 0px;
+  --navigation-menu-radius: 0px;
+  --menubar-radius: 0px;
+  --hover-card-radius: 0px;
+  --native-select-radius: 0px;
+  --input-otp-radius: 0px;
+  --drawer-radius: 0px;
 }
 
 :focus-visible {

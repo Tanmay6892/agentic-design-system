@@ -1,0 +1,9 @@
+import { Meta, Markdown, Stories } from '@storybook/addon-docs/blocks';
+import * as ComponentStories from './sidebar.stories';
+import doc from '../docs/components/Sidebar.md?raw';
+
+<Meta of={ComponentStories} />
+
+<Markdown>{doc}</Markdown>
+
+<Stories title="Examples" />

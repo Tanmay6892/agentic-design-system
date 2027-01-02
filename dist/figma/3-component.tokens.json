@@ -2431,5 +2431,424 @@
         }
       }
     }
+  },
+  "sidebar": {
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 256,
+        "unit": "px"
+      },
+      "$description": "Use: expanded width. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/sidebar"
+        }
+      }
+    },
+    "width-icon": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Use: collapsed width. Don't: go narrower.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/sidebar-icon"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Use: section inset. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "space/2"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Use: row corners. Don't: make pills.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "radius/control"
+        }
+      }
+    },
+    "item-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Use: menu row. Don't: go below.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/control-sm"
+        }
+      }
+    },
+    "item-height-lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Use: two line row. Don't: use for every row.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/control-lg"
+        }
+      }
+    }
+  },
+  "navigation-menu": {
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Use: trigger and link corners. Don't: mix shapes.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "radius/control"
+        }
+      }
+    },
+    "item-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "Use: top level trigger. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/control-md"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Use: panel inset. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "space/2"
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Use: link panel. Don't: fill the screen.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/narrow"
+        }
+      }
+    }
+  },
+  "menubar": {
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Use: bar corners. Don't: mix shapes.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "radius/control"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Use: bar inset. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "space/1"
+        }
+      }
+    },
+    "item-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Use: menu title. Don't: go below.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/control-sm"
+        }
+      }
+    }
+  },
+  "hover-card": {
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Use: card corners. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "radius/overlay"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Use: card inset. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "space/stack-gap"
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Use: preview card. Don't: hold long content.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/narrow"
+        }
+      }
+    }
+  },
+  "scroll-area": {
+    "bar-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Use: scrollbar thickness. Don't: hide it.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "space/3"
+        }
+      }
+    }
+  },
+  "native-select": {
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Use: field corners. Don't: differ from Input.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "radius/control"
+        }
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "Use: field height. Don't: differ from Input.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/control-md"
+        }
+      }
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Use: side padding. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "space/control-x"
+        }
+      }
+    }
+  },
+  "input-otp": {
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Use: slot corners. Don't: differ from Input.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "radius/control"
+        }
+      }
+    },
+    "slot-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Use: one character. Don't: shrink below a tap target.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/control-lg"
+        }
+      }
+    }
+  },
+  "drawer": {
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Use: leading corners. Don't: round the screen edge.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "radius/overlay"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Use: panel inset. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "space/surface-padding"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Use: between sections. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "space/stack-gap"
+        }
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Use: side drawer width. Don't: fill a wide screen.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/narrow"
+        }
+      }
+    },
+    "handle-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Use: drag handle. Don't: rely on it to close.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/control-lg"
+        }
+      }
+    },
+    "handle-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Use: drag handle. Don't: make it a button.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "space/1"
+        }
+      }
+    },
+    "scrim-opacity": {
+      "$type": "number",
+      "$value": 0.6,
+      "$description": "Use: the dimming layer. Don't: let the page look active.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "opacity/scrim"
+        }
+      }
+    }
   }
 }
