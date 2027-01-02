@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "type": "registry:ui",
+  "title": "Textarea",
+  "description": "Several lines of free text, such as instructions to an agent.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/textarea.tsx",
+      "type": "registry:ui",
+      "content": "// Adapted from shadcn/ui Textarea (MIT). Every style value comes from a design token.\nimport * as React from 'react';\nimport { cn } from '../../lib/cn';\n\nfunction Textarea({ className, ...props }: React.ComponentProps<'textarea'>) {\n  return (\n    <textarea\n      data-slot=\"textarea\"\n      className={cn(\n        // grows with its content where field-sizing is supported; manual resize elsewhere\n        'block w-full min-w-0 field-sizing-content resize-y min-h-(--textarea-min-height) px-(--textarea-padding-x) py-(--textarea-padding-y)',\n        'rounded-(--textarea-radius) border-(length:--border-width-default) border-input bg-background text-foreground',\n        'type-body md:type-body-dense placeholder:text-muted-foreground transition-feedback',\n        'enabled:hover:border-muted-foreground read-only:bg-muted read-only:enabled:hover:border-input',\n        'disabled:pointer-events-none disabled:opacity-disabled aria-invalid:border-destructive aria-invalid:enabled:hover:border-destructive',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Textarea };\n"
+    }
+  ]
+}

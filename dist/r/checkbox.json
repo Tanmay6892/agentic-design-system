@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "type": "registry:ui",
+  "title": "Checkbox",
+  "description": "An independent yes or no choice that applies when the form is submitted.",
+  "dependencies": [
+    "lucide-react@^1.98.0",
+    "radix-ui@^1.10.1"
+  ],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/checkbox.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui Checkbox (MIT). Supports checked=\"indeterminate\".\nimport * as React from 'react';\nimport { Check, Minus } from 'lucide-react';\nimport { Checkbox as CheckboxPrimitive } from 'radix-ui';\nimport { cn } from '../../lib/cn';\n\nfunction Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxPrimitive.Root>) {\n  return (\n    <CheckboxPrimitive.Root\n      data-slot=\"checkbox\"\n      className={cn(\n        'group/checkbox peer relative inline-flex shrink-0 items-center justify-center size-(--checkbox-size)',\n        'rounded-(--checkbox-radius) border-(length:--border-width-default) border-input bg-background transition-feedback',\n        // invisible extra hit area: 16px box, 24px target\n        'after:absolute after:inset-[calc(-1*(var(--checkbox-hit-padding)+var(--border-width-default)))]',\n        'data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground',\n        'data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground',\n        'enabled:hover:border-muted-foreground enabled:data-[state=checked]:hover:bg-primary-hover enabled:data-[state=indeterminate]:hover:bg-primary-hover',\n        'aria-invalid:border-destructive aria-invalid:enabled:hover:border-destructive',\n        'aria-invalid:data-[state=checked]:border-destructive aria-invalid:data-[state=checked]:bg-destructive aria-invalid:data-[state=checked]:text-destructive-foreground aria-invalid:enabled:data-[state=checked]:hover:bg-destructive-hover',\n        'aria-invalid:data-[state=indeterminate]:border-destructive aria-invalid:data-[state=indeterminate]:bg-destructive aria-invalid:data-[state=indeterminate]:text-destructive-foreground aria-invalid:enabled:data-[state=indeterminate]:hover:bg-destructive-hover',\n        'disabled:cursor-not-allowed disabled:opacity-disabled',\n        className,\n      )}\n      {...props}\n    >\n      <CheckboxPrimitive.Indicator data-slot=\"checkbox-indicator\" className=\"grid place-content-center text-current [&_svg]:size-full\">\n        <Check aria-hidden=\"true\" className=\"group-data-[state=indeterminate]/checkbox:hidden\" />\n        <Minus aria-hidden=\"true\" className=\"hidden group-data-[state=indeterminate]/checkbox:block\" />\n      </CheckboxPrimitive.Indicator>\n    </CheckboxPrimitive.Root>\n  );\n}\n\nexport { Checkbox };\n"
+    }
+  ]
+}

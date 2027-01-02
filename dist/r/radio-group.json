@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group",
+  "type": "registry:ui",
+  "title": "RadioGroup",
+  "description": "One choice from a short list where every option stays visible. Based on shadcn/ui RadioGroup.",
+  "dependencies": [
+    "radix-ui@^1.10.1"
+  ],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/radio-group.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui RadioGroup (MIT). Radix handles arrow keys and roving focus.\nimport * as React from 'react';\nimport { RadioGroup as RadioGroupPrimitive } from 'radix-ui';\nimport { cn } from '../../lib/cn';\n\nfunction RadioGroup({ className, ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {\n  return <RadioGroupPrimitive.Root data-slot=\"radio-group\" className={cn('grid gap-(--radio-gap)', className)} {...props} />;\n}\n\nfunction RadioGroupItem({ className, ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Item>) {\n  return (\n    <RadioGroupPrimitive.Item\n      data-slot=\"radio-group-item\"\n      className={cn(\n        'group/radio peer relative inline-flex shrink-0 items-center justify-center size-(--radio-size)',\n        // always round, also in sharp mode, so it never reads as a checkbox\n        'rounded-full border-(length:--border-width-default) border-input bg-background transition-feedback',\n        'after:absolute after:inset-[calc(-1*(var(--radio-hit-padding)+var(--border-width-default)))]',\n        'data-[state=checked]:border-primary enabled:hover:border-muted-foreground enabled:data-[state=checked]:hover:border-primary-hover',\n        'aria-invalid:border-destructive aria-invalid:enabled:hover:border-destructive',\n        'aria-invalid:data-[state=checked]:border-destructive aria-invalid:enabled:data-[state=checked]:hover:border-destructive',\n        'disabled:cursor-not-allowed disabled:opacity-disabled',\n        className,\n      )}\n      {...props}\n    >\n      <RadioGroupPrimitive.Indicator data-slot=\"radio-group-indicator\" className=\"size-(--radio-dot-size) rounded-full bg-primary group-aria-invalid/radio:bg-destructive forced-colors:bg-[CanvasText]\" />\n    </RadioGroupPrimitive.Item>\n  );\n}\n\nexport { RadioGroup, RadioGroupItem };\n"
+    }
+  ]
+}

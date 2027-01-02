@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-scroller",
+  "type": "registry:ui",
+  "title": "MessageScroller",
+  "description": "A conversation that follows new messages and stops following when the reader scrolls up. Based on shadcn/ui MessageScroller, built on @shadcn/react.",
+  "dependencies": [
+    "@shadcn/react@^0.3.1",
+    "class-variance-authority@^0.7.1",
+    "lucide-react@^1.98.0"
+  ],
+  "registryDependencies": [
+    "@agentic/button",
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/message-scroller.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui MessageScroller (MIT). @shadcn/react follows new messages and stops when the reader scrolls away.\nimport * as React from 'react';\nimport { ArrowDown } from 'lucide-react';\nimport { MessageScroller as Primitive, useMessageScroller, useMessageScrollerScrollable, useMessageScrollerVisibility } from '@shadcn/react/message-scroller';\nimport type { VariantProps } from 'class-variance-authority';\nimport { cn } from '../../lib/cn';\nimport { Button } from './button';\nimport type { buttonVariants } from './button-variants';\n\nfunction MessageScrollerProvider(props: React.ComponentProps<typeof Primitive.Provider>) {\n  return <Primitive.Provider {...props} />;\n}\n\nfunction MessageScroller({ className, ...props }: React.ComponentProps<typeof Primitive.Root>) {\n  return <Primitive.Root data-slot=\"message-scroller\" className={cn('relative flex size-full min-h-0 flex-col overflow-hidden', className)} {...props} />;\n}\n\nfunction MessageScrollerViewport({ className, ...props }: React.ComponentProps<typeof Primitive.Viewport>) {\n  return (\n    <Primitive.Viewport\n      data-slot=\"message-scroller-viewport\"\n      // the focus ring sits inside, because the root clips it\n      className={cn('size-full min-h-0 min-w-0 overflow-y-auto overscroll-contain data-pending-scroll:invisible focus-visible:-outline-offset-(--border-width-focus)', className)}\n      {...props}\n    />\n  );\n}\n\nfunction MessageScrollerContent({ className, ...props }: React.ComponentProps<typeof Primitive.Content>) {\n  return <Primitive.Content data-slot=\"message-scroller-content\" className={cn('flex h-max min-h-full flex-col gap-(--message-scroller-gap)', className)} {...props} />;\n}\n\nfunction MessageScrollerItem({ className, scrollAnchor = false, ...props }: React.ComponentProps<typeof Primitive.Item>) {\n  return <Primitive.Item data-slot=\"message-scroller-item\" scrollAnchor={scrollAnchor} className={cn('min-w-0 shrink-0', className)} {...props} />;\n}\n\nfunction MessageScrollerButton({\n  direction = 'end',\n  className,\n  children,\n  render,\n  variant = 'outline',\n  size = 'icon-sm',\n  ...props\n}: React.ComponentProps<typeof Primitive.Button> & VariantProps<typeof buttonVariants>) {\n  return (\n    <Primitive.Button\n      data-slot=\"message-scroller-button\"\n      direction={direction}\n      render={render ?? <Button variant={variant} size={size} />}\n      className={cn(\n        'absolute left-1/2 -translate-x-1/2 shadow-md transition-feedback data-[active=false]:pointer-events-none data-[active=false]:invisible data-[active=false]:opacity-0',\n        direction === 'end' ? 'bottom-(--message-scroller-button-offset)' : 'top-(--message-scroller-button-offset) [&_svg]:rotate-180',\n        className,\n      )}\n      {...props}\n    >\n      {children ?? (\n        <>\n          <ArrowDown aria-hidden=\"true\" />\n          <span className=\"sr-only\">{direction === 'end' ? 'Scroll to latest' : 'Scroll to start'}</span>\n        </>\n      )}\n    </Primitive.Button>\n  );\n}\n\nexport {\n  MessageScroller,\n  MessageScrollerButton,\n  MessageScrollerContent,\n  MessageScrollerItem,\n  MessageScrollerProvider,\n  MessageScrollerViewport,\n  useMessageScroller,\n  useMessageScrollerScrollable,\n  useMessageScrollerVisibility,\n};\n"
+    }
+  ]
+}

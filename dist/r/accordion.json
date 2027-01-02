@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "type": "registry:ui",
+  "title": "Accordion",
+  "description": "Sections that open in place. Based on shadcn/ui Accordion.",
+  "dependencies": [
+    "lucide-react@^1.98.0",
+    "radix-ui@^1.10.1"
+  ],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/accordion.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui Accordion (MIT). Sections that open in place.\nimport * as React from 'react';\nimport { ChevronDown } from 'lucide-react';\nimport { Accordion as Primitive } from 'radix-ui';\nimport { cn } from '../../lib/cn';\n\nfunction Accordion({ className, ...props }: React.ComponentProps<typeof Primitive.Root>) {\n  return <Primitive.Root data-slot=\"accordion\" className={cn('flex w-full flex-col', className)} {...props} />;\n}\n\nfunction AccordionItem({ className, ...props }: React.ComponentProps<typeof Primitive.Item>) {\n  return <Primitive.Item data-slot=\"accordion-item\" className={cn('border-border not-last:border-b-(length:--border-width-default)', className)} {...props} />;\n}\n\n// `level` sets the heading level so the page outline stays correct.\nfunction AccordionTrigger({ className, children, level = 3, ...props }: React.ComponentProps<typeof Primitive.Trigger> & { level?: 2 | 3 | 4 | 5 | 6 }) {\n  const Heading = `h${level}` as 'h3';\n  return (\n    <Primitive.Header asChild>\n      <Heading className=\"flex\">\n        <Primitive.Trigger\n          data-slot=\"accordion-trigger\"\n          className={cn(\n            'group/accordion-trigger flex min-h-(--size-control-md) flex-1 items-center justify-between gap-(--accordion-gap) rounded-(--accordion-radius) py-(--accordion-padding-y) text-left type-label wrap-anywhere',\n            'hover:underline disabled:pointer-events-none disabled:opacity-disabled',\n            className,\n          )}\n          {...props}\n        >\n          {children}\n          <ChevronDown aria-hidden=\"true\" className=\"size-(--size-icon) shrink-0 text-muted-foreground transition-feedback group-data-[state=open]/accordion-trigger:rotate-180\" />\n        </Primitive.Trigger>\n      </Heading>\n    </Primitive.Header>\n  );\n}\n\nfunction AccordionContent({ className, ...props }: React.ComponentProps<typeof Primitive.Content>) {\n  return <Primitive.Content data-slot=\"accordion-content\" className={cn('overflow-hidden pb-(--accordion-padding-y) type-body-dense wrap-break-word transition-enter starting:opacity-0', className)} {...props} />;\n}\n\nexport { Accordion, AccordionContent, AccordionItem, AccordionTrigger };\n"
+    }
+  ]
+}

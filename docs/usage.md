@@ -62,6 +62,8 @@ Foundations for products where people supervise AI agents.
 | The system's own picker | NativeSelect |
 | A one-time code | InputOTP |
 | A swipeable panel on touch screens | Drawer |
+| Picking a date or range | Calendar |
+| Choosing from a long list by typing | Combobox |
 
 ## Content
 Say what the agent will do, what it affects and whether it can be undone. For example: "Delete 12 draft records. This can't be undone."

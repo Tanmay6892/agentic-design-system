@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination",
+  "type": "registry:ui",
+  "title": "Pagination",
+  "description": "Moving through pages of records. Based on shadcn/ui Pagination.",
+  "dependencies": [
+    "lucide-react@^1.98.0"
+  ],
+  "registryDependencies": [
+    "@agentic/button",
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/pagination.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui Pagination (MIT). Moving through pages of records, as links.\nimport * as React from 'react';\nimport { ChevronLeft, ChevronRight, Ellipsis } from 'lucide-react';\nimport { cn } from '../../lib/cn';\nimport { Button } from './button';\n\nfunction Pagination({ className, ...props }: React.ComponentProps<'nav'>) {\n  return <nav aria-label=\"Pagination\" data-slot=\"pagination\" className={cn('flex w-full justify-center', className)} {...props} />;\n}\n\nfunction PaginationContent({ className, ...props }: React.ComponentProps<'ul'>) {\n  return <ul data-slot=\"pagination-content\" className={cn('flex flex-wrap items-center justify-center gap-(--pagination-gap)', className)} {...props} />;\n}\n\nfunction PaginationItem(props: React.ComponentProps<'li'>) {\n  return <li data-slot=\"pagination-item\" {...props} />;\n}\n\ntype PaginationLinkProps = React.ComponentProps<'a'> & {\n  isActive?: boolean;\n  /** There is no page in this direction. */\n  disabled?: boolean;\n  size?: React.ComponentProps<typeof Button>['size'];\n};\n\nfunction PaginationLink({ className, isActive, disabled, href, size = 'icon', ...props }: PaginationLinkProps) {\n  return (\n    <Button asChild variant={isActive ? 'outline' : 'ghost'} size={size} disabled={disabled} className={cn(isActive && 'bg-muted forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none', 'tabular-nums', className)}>\n      <a data-slot=\"pagination-link\" aria-current={isActive ? 'page' : undefined} aria-disabled={disabled || undefined} role={disabled ? 'link' : undefined} href={disabled ? undefined : href} {...props} />\n    </Button>\n  );\n}\n\nfunction PaginationPrevious({ text = 'Previous', ...props }: PaginationLinkProps & { text?: string }) {\n  return (\n    <PaginationLink aria-label={`${text} page`} size=\"default\" {...props}>\n      <ChevronLeft aria-hidden=\"true\" />\n      <span className=\"sr-only sm:not-sr-only\">{text}</span>\n    </PaginationLink>\n  );\n}\n\nfunction PaginationNext({ text = 'Next', ...props }: PaginationLinkProps & { text?: string }) {\n  return (\n    <PaginationLink aria-label={`${text} page`} size=\"default\" {...props}>\n      <span className=\"sr-only sm:not-sr-only\">{text}</span>\n      <ChevronRight aria-hidden=\"true\" />\n    </PaginationLink>\n  );\n}\n\nfunction PaginationEllipsis({ className, ...props }: React.ComponentProps<'span'>) {\n  return (\n    <span data-slot=\"pagination-ellipsis\" className={cn('flex size-(--size-control-sm) items-center justify-center [&>svg]:size-(--size-icon)', className)} {...props}>\n      <Ellipsis aria-hidden=\"true\" />\n      <span className=\"sr-only\">More pages</span>\n    </span>\n  );\n}\n\nexport { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious };\n"
+    }
+  ]
+}

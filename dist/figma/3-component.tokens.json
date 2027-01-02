@@ -2850,5 +2850,149 @@
         }
       }
     }
+  },
+  "calendar": {
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Use: the calendar surface. Don't: override per screen.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "radius/overlay"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Use: inset. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "space/stack-gap"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Use: between month caption, grid and months. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "space/stack-gap"
+        }
+      }
+    },
+    "cell-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Use: one day. Don't: go below the 24px target.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/control-sm"
+        }
+      }
+    },
+    "cell-radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Use: day and range ends. Don't: round the middle of a range.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "radius/control"
+        }
+      }
+    }
+  },
+  "combobox": {
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Use: list and chips. Don't: override per screen.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "radius/control"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Use: inset around options. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "space/1"
+        }
+      }
+    },
+    "item-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Use: one option. Don't: go below the 24px target.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/control-sm"
+        }
+      }
+    },
+    "max-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Use: tallest list before it scrolls. Don't: let it cover the page.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/listbox-max"
+        }
+      }
+    },
+    "chip-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Use: a selected value. Don't: make it smaller, its remove button must stay tappable.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/target-min"
+        }
+      }
+    }
   }
 }

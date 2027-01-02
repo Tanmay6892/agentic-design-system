@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bubble",
+  "type": "registry:ui",
+  "title": "Bubble",
+  "description": "The surface around what was said. Based on shadcn/ui Bubble.",
+  "dependencies": [
+    "class-variance-authority@^0.7.1",
+    "radix-ui@^1.10.1"
+  ],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/bubble.tsx",
+      "type": "registry:ui",
+      "content": "// Adapted from shadcn/ui Bubble (MIT). The surface around what was said.\nimport * as React from 'react';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { Slot } from 'radix-ui';\nimport { cn } from '../../lib/cn';\n\nconst bubbleVariants = cva(\n  'group/bubble relative flex w-fit max-w-4/5 min-w-0 flex-col gap-(--bubble-gap) group-data-[align=end]/message:self-end data-[align=end]:self-end data-[variant=ghost]:max-w-full',\n  {\n    variants: {\n      variant: {\n        default: '*:data-[slot=bubble-content]:bg-primary *:data-[slot=bubble-content]:text-primary-foreground [&>:is(button,a)[data-slot=bubble-content]:hover]:bg-primary-hover',\n        secondary: '*:data-[slot=bubble-content]:bg-secondary *:data-[slot=bubble-content]:text-secondary-foreground [&>:is(button,a)[data-slot=bubble-content]:hover]:bg-secondary-hover',\n        muted: '*:data-[slot=bubble-content]:bg-muted [&>:is(button,a)[data-slot=bubble-content]:hover]:bg-secondary-hover',\n        // tinted is the agent colour: use it for machine-written replies only\n        tinted: '*:data-[slot=bubble-content]:bg-agent-muted *:data-[slot=bubble-content]:text-agent-muted-foreground',\n        outline: '*:data-[slot=bubble-content]:border-border *:data-[slot=bubble-content]:bg-background [&>:is(button,a)[data-slot=bubble-content]:hover]:bg-muted',\n        ghost: '*:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:border-0 *:data-[slot=bubble-content]:p-0 [&>:is(button,a)[data-slot=bubble-content]:hover]:bg-muted',\n        destructive: '*:data-[slot=bubble-content]:border-destructive *:data-[slot=bubble-content]:bg-card *:data-[slot=bubble-content]:text-destructive',\n      },\n    },\n    defaultVariants: { variant: 'default' },\n  },\n);\n\nfunction BubbleGroup({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div data-slot=\"bubble-group\" className={cn('flex min-w-0 flex-col gap-(--bubble-gap)', className)} {...props} />;\n}\n\nfunction Bubble({ variant = 'default', align = 'start', className, ...props }: React.ComponentProps<'div'> & VariantProps<typeof bubbleVariants> & { align?: 'start' | 'end' }) {\n  return <div data-slot=\"bubble\" data-variant={variant} data-align={align} className={cn(bubbleVariants({ variant }), className)} {...props} />;\n}\n\nfunction BubbleContent({ asChild = false, className, ...props }: React.ComponentProps<'div'> & { asChild?: boolean }) {\n  const Comp = asChild ? Slot.Root : 'div';\n  return (\n    <Comp\n      data-slot=\"bubble-content\"\n      className={cn(\n        'w-fit max-w-full min-w-0 rounded-(--bubble-radius) border-(length:--border-width-default) border-transparent px-(--bubble-padding-x) py-(--bubble-padding-y) type-body-dense wrap-break-word group-data-[align=end]/bubble:self-end [button]:cursor-pointer [button]:text-left [button,a]:transition-feedback',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction BubbleReactions({ side = 'bottom', align = 'end', className, ...props }: React.ComponentProps<'div'> & { align?: 'start' | 'end'; side?: 'top' | 'bottom' }) {\n  return (\n    <div\n      data-slot=\"bubble-reactions\"\n      data-align={align}\n      data-side={side}\n      className={cn(\n        'absolute z-sticky flex w-fit shrink-0 items-center justify-center gap-inline-gap rounded-full border-(length:--border-width-focus) border-card bg-muted px-inline-gap type-caption text-foreground',\n        side === 'top' ? 'top-0 -translate-y-3/4' : 'bottom-0 translate-y-3/4',\n        align === 'start' ? 'left-(--bubble-padding-x)' : 'right-(--bubble-padding-x)',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Bubble, BubbleContent, BubbleGroup, BubbleReactions, bubbleVariants };\n"
+    }
+  ]
+}

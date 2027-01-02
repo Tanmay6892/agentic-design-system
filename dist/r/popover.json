@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "type": "registry:ui",
+  "title": "Popover",
+  "description": "A small non-modal panel anchored to its trigger. Based on shadcn/ui Popover.",
+  "dependencies": [
+    "radix-ui@^1.10.1"
+  ],
+  "registryDependencies": [
+    "@agentic/cn",
+    "@agentic/escape"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/popover.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui Popover (MIT). Non-modal panel for a few related controls or details.\nimport * as React from 'react';\nimport { Popover as Primitive } from 'radix-ui';\nimport { cn } from '../../lib/cn';\nimport { keepForList } from '../../lib/escape';\n\nfunction Popover(props: React.ComponentProps<typeof Primitive.Root>) {\n  return <Primitive.Root {...props} />;\n}\n\nfunction PopoverTrigger(props: React.ComponentProps<typeof Primitive.Trigger>) {\n  return <Primitive.Trigger data-slot=\"popover-trigger\" {...props} />;\n}\n\nfunction PopoverAnchor(props: React.ComponentProps<typeof Primitive.Anchor>) {\n  return <Primitive.Anchor data-slot=\"popover-anchor\" {...props} />;\n}\n\nfunction PopoverContent({ className, align = 'center', sideOffset = 4, ...props }: React.ComponentProps<typeof Primitive.Content>) {\n  return (\n    <Primitive.Portal>\n      <Primitive.Content\n        data-slot=\"popover-content\"\n        align={align}\n        sideOffset={sideOffset}\n        collisionPadding={8}\n        className={cn(\n          'z-modal flex w-(--popover-width) max-w-(--radix-popover-content-available-width) flex-col gap-(--popover-gap) p-(--popover-padding)',\n          'max-h-(--radix-popover-content-available-height) overflow-y-auto type-body-dense wrap-break-word',\n          'rounded-(--popover-radius) border-(length:--border-width-default) border-border bg-popover text-popover-foreground shadow-md',\n          'transition-enter starting:opacity-0',\n          className,\n        )}\n        {...props}\n        onEscapeKeyDown={keepForList(props.onEscapeKeyDown)}\n      />\n    </Primitive.Portal>\n  );\n}\n\nfunction PopoverHeader({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div data-slot=\"popover-header\" className={cn('flex flex-col gap-inline-gap', className)} {...props} />;\n}\n\n// Link these to PopoverContent with aria-labelledby and aria-describedby.\nfunction PopoverTitle({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div data-slot=\"popover-title\" className={cn('type-label', className)} {...props} />;\n}\n\nfunction PopoverDescription({ className, ...props }: React.ComponentProps<'p'>) {\n  return <p data-slot=\"popover-description\" className={cn('text-muted-foreground', className)} {...props} />;\n}\n\nexport { Popover, PopoverAnchor, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger };\n"
+    }
+  ]
+}

@@ -7,15 +7,23 @@ import { Minus } from 'lucide-react';
 import { cn } from '../../lib/cn';
 
 // Needs an aria-label or a visible label. Paste and browser code autofill work.
-function InputOTP({ className, containerClassName, ...props }: React.ComponentProps<typeof OTPInput> & { containerClassName?: string }) {
+function InputOTP({ className, containerClassName, value, defaultValue, onChange, ...props }: React.ComponentProps<typeof OTPInput> & { containerClassName?: string }) {
+  // input-otp always sets `value` on its field and also passes `defaultValue` through, which React rejects.
+  // Holding the uncontrolled value here means only `value` ever reaches the field.
+  const [own, setOwn] = React.useState(() => String(defaultValue ?? ''));
   return (
     <OTPInput
       data-slot="input-otp"
       containerClassName={cn('flex w-full max-w-fit items-center gap-inline-gap has-disabled:opacity-disabled', containerClassName)}
       spellCheck={false}
       // the slots show focus; the real field is invisible
-      className={cn('disabled:cursor-not-allowed focus-visible:outline-hidden!', className)}
-      {...props}
+      className={cn('forced-color-adjust-none disabled:cursor-not-allowed focus-visible:outline-hidden!', className)}
+      {...(props as React.ComponentProps<typeof OTPInput>)}
+      value={value ?? own}
+      onChange={(next: string) => {
+        setOwn(next);
+        onChange?.(next);
+      }}
     />
   );
 }

@@ -35,11 +35,14 @@ function Toaster({ toastOptions, style, ...props }: ToasterProps) {
         ...toastOptions,
         classNames: {
           ...own,
-          toast: cn('type-body-dense! focus-visible:outline-(length:--border-width-focus)! focus-visible:outline-ring! focus-visible:outline-solid!', own?.toast),
+          toast: cn('type-body-dense! flex-wrap! focus-visible:outline-(length:--border-width-focus)! focus-visible:outline-ring! focus-visible:outline-solid!', own?.toast),
+          // at large text the action moves under the message instead of squeezing it
+          icon: cn('size-(--size-icon)!', own?.icon),
+          content: cn('min-w-[min(12ch,100%)]!', own?.content),
           description: cn('text-muted-foreground!', own?.description),
-          actionButton: cn('bg-primary! text-primary-foreground!', own?.actionButton),
-          cancelButton: cn('bg-secondary! text-secondary-foreground!', own?.cancelButton),
-          closeButton: cn('border-border! bg-popover! text-popover-foreground!', own?.closeButton),
+          actionButton: cn('h-auto! min-h-(--size-target-min)! type-caption! bg-primary! text-primary-foreground! focus-visible:outline-(length:--border-width-focus)! focus-visible:outline-ring! focus-visible:outline-solid!', own?.actionButton),
+          cancelButton: cn('h-auto! min-h-(--size-target-min)! type-caption! bg-secondary! text-secondary-foreground! focus-visible:outline-(length:--border-width-focus)! focus-visible:outline-ring! focus-visible:outline-solid!', own?.cancelButton),
+          closeButton: cn('size-(--size-target-min)! border-border! bg-popover! text-popover-foreground! focus-visible:outline-(length:--border-width-focus)! focus-visible:outline-ring! focus-visible:outline-solid!', own?.closeButton),
         },
       }}
       {...props}

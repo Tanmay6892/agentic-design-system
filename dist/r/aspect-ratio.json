@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aspect-ratio",
+  "type": "registry:ui",
+  "title": "AspectRatio",
+  "description": "Holds a shape while media loads. Based on shadcn/ui AspectRatio.",
+  "dependencies": [
+    "radix-ui@^1.10.1"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/ui/aspect-ratio.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui AspectRatio (MIT). Holds a shape while media loads, so the page does not jump.\nimport * as React from 'react';\nimport { AspectRatio as Primitive } from 'radix-ui';\n\nfunction AspectRatio(props: React.ComponentProps<typeof Primitive.Root>) {\n  return <Primitive.Root data-slot=\"aspect-ratio\" {...props} />;\n}\n\nexport { AspectRatio };\n"
+    }
+  ]
+}

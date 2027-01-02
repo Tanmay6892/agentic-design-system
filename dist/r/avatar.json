@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "Avatar",
+  "description": "Who or what is acting. Based on shadcn/ui Avatar.",
+  "dependencies": [
+    "radix-ui@^1.10.1"
+  ],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/avatar.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui Avatar (MIT). Who or what is acting. Pair with a name wherever identity matters.\nimport * as React from 'react';\nimport { Avatar as Primitive } from 'radix-ui';\nimport { cn } from '../../lib/cn';\n\nfunction Avatar({ className, size = 'default', ...props }: React.ComponentProps<typeof Primitive.Root> & { size?: 'default' | 'sm' | 'lg' }) {\n  return (\n    <Primitive.Root\n      data-slot=\"avatar\"\n      data-size={size}\n      className={cn(\n        'group/avatar relative inline-flex size-(--avatar-size) shrink-0 rounded-full select-none data-[size=lg]:size-(--avatar-size-lg) data-[size=sm]:size-(--avatar-size-sm)',\n        'after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:border-(length:--border-width-default) after:border-border',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction AvatarImage({ className, ...props }: React.ComponentProps<typeof Primitive.Image>) {\n  return <Primitive.Image data-slot=\"avatar-image\" className={cn('aspect-square size-full rounded-full object-cover', className)} {...props} />;\n}\n\nfunction AvatarFallback({ className, ...props }: React.ComponentProps<typeof Primitive.Fallback>) {\n  return (\n    <Primitive.Fallback\n      data-slot=\"avatar-fallback\"\n      className={cn('flex size-full items-center justify-center overflow-hidden rounded-full bg-muted type-caption text-muted-foreground [&_svg]:size-(--size-icon)', className)}\n      {...props}\n    />\n  );\n}\n\n// A status dot. Give it text for assistive tech, or an icon: colour alone says nothing.\nfunction AvatarBadge({ className, ...props }: React.ComponentProps<'span'>) {\n  return (\n    <span\n      data-slot=\"avatar-badge\"\n      className={cn('absolute right-0 bottom-0 z-sticky inline-flex size-(--avatar-badge-size) items-center justify-center rounded-full border-(length:--border-width-default) border-background bg-primary text-primary-foreground forced-colors:bg-[CanvasText] [&>svg]:size-full', className)}\n      {...props}\n    />\n  );\n}\n\nfunction AvatarGroup({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div data-slot=\"avatar-group\" className={cn('flex -space-x-2 *:data-[slot=avatar]:bg-background', className)} {...props} />;\n}\n\nfunction AvatarGroupCount({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div data-slot=\"avatar-group-count\" className={cn('relative flex size-(--avatar-size) shrink-0 items-center justify-center rounded-full border-(length:--border-width-default) border-border bg-muted type-caption text-muted-foreground', className)} {...props} />;\n}\n\nexport { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage };\n"
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 import * as React from 'react';
 import { Popover as Primitive } from 'radix-ui';
 import { cn } from '../../lib/cn';
+import { keepForList } from '../../lib/escape';
 
 function Popover(props: React.ComponentProps<typeof Primitive.Root>) {
   return <Primitive.Root {...props} />;
@@ -33,6 +34,7 @@ function PopoverContent({ className, align = 'center', sideOffset = 4, ...props 
           className,
         )}
         {...props}
+        onEscapeKeyDown={keepForList(props.onEscapeKeyDown)}
       />
     </Primitive.Portal>
   );

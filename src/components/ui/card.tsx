@@ -27,7 +27,7 @@ function Card({ className, size = 'default', interactive = false, selected = fal
         'has-data-[slot=card-footer]:pb-0',
         interactive && 'w-full text-left cursor-pointer transition-feedback hover:border-input hover:bg-accent active:bg-accent',
         // 2px edge, so selection does not rely on the colour of a hairline
-        selected && 'border-primary ring-1 ring-primary hover:border-primary',
+        selected && 'border-primary ring-1 ring-primary hover:border-primary forced-colors:border-2 forced-colors:border-[Highlight]',
         className,
       )}
       {...props}
@@ -41,11 +41,11 @@ function CardHeader({ className, ...props }: Div) {
 
 /** Wrap the text in the heading level that fits the page. */
 function CardTitle({ className, ...props }: Div) {
-  return <div data-slot="card-title" className={cn('type-surface-title min-w-0 wrap-break-word', className)} {...props} />;
+  return <div data-slot="card-title" className={cn('type-surface-title col-start-1 min-w-0 wrap-break-word', className)} {...props} />;
 }
 
 function CardDescription({ className, ...props }: Div) {
-  return <div data-slot="card-description" className={cn('type-body-dense text-muted-foreground', className)} {...props} />;
+  return <div data-slot="card-description" className={cn('type-body-dense col-start-1 min-w-0 text-muted-foreground', className)} {...props} />;
 }
 
 function CardAction({ className, ...props }: Div) {

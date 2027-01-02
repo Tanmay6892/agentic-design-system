@@ -5,6 +5,7 @@ import * as React from 'react';
 import { X } from 'lucide-react';
 import { Drawer as Primitive } from 'vaul';
 import { cn } from '../../lib/cn';
+import { keepForList } from '../../lib/escape';
 import { Button } from './button';
 
 // vaul leaves focus on the opener unless asked; a modal panel has to take it.
@@ -39,6 +40,7 @@ function DrawerContent({ className, children, showCloseButton = true, ...props }
           className,
         )}
         {...props}
+        onEscapeKeyDown={keepForList(props.onEscapeKeyDown)}
       >
         <div aria-hidden="true" className="mx-auto hidden h-(--drawer-handle-height) w-(--drawer-handle-width) shrink-0 rounded-full bg-input group-data-[vaul-drawer-direction=bottom]/drawer:block forced-colors:bg-[CanvasText]" />
         <div className="flex min-h-0 flex-col gap-(--drawer-gap) overflow-y-auto">{children}</div>

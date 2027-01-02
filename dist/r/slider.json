@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider",
+  "type": "registry:ui",
+  "title": "Slider",
+  "description": "A value or range picked by feel. Based on shadcn/ui Slider.",
+  "dependencies": [
+    "radix-ui@^1.10.1"
+  ],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/slider.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui Slider (MIT). A value picked by feel. Use an Input when the exact number matters.\nimport * as React from 'react';\nimport { Slider as Primitive } from 'radix-ui';\nimport { cn } from '../../lib/cn';\n\ntype SliderProps = React.ComponentProps<typeof Primitive.Root> & {\n  /** Names each handle for assistive tech. One per value. */\n  thumbLabels?: string[];\n  /** Says the value with its unit, for example \"80 percent\". */\n  valueText?: (value: number) => string;\n};\n\nfunction Slider({ className, defaultValue, value, min = 0, max = 100, thumbLabels = [], valueText, onValueChange, ...props }: SliderProps) {\n  const [own, setOwn] = React.useState(defaultValue ?? [min]);\n  const values = value ?? own;\n  return (\n    <Primitive.Root\n      data-slot=\"slider\"\n      value={values}\n      min={min}\n      max={max}\n      onValueChange={(next) => {\n        setOwn(next);\n        onValueChange?.(next);\n      }}\n      className={cn(\n        'relative flex min-h-(--slider-hit-size) w-full touch-none items-center select-none data-disabled:opacity-disabled',\n        'data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-(--slider-min-length) data-[orientation=vertical]:w-(--slider-hit-size) data-[orientation=vertical]:flex-col data-[orientation=vertical]:justify-center',\n        className,\n      )}\n      {...props}\n    >\n      <Primitive.Track\n        data-slot=\"slider-track\"\n        // the edge keeps the empty part of the track at 3:1\n        className=\"relative grow overflow-hidden rounded-full border-(length:--border-width-default) border-input bg-muted data-[orientation=horizontal]:h-(--slider-track-size) data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-(--slider-track-size)\"\n      >\n        <Primitive.Range data-slot=\"slider-range\" className=\"absolute bg-primary data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full forced-colors:bg-[Highlight]\" />\n      </Primitive.Track>\n      {values.map((current, index) => (\n        <Primitive.Thumb\n          key={index}\n          data-slot=\"slider-thumb\"\n          aria-label={thumbLabels[index] ?? props['aria-label'] ?? `Value ${index + 1}`}\n          aria-valuetext={valueText?.(current)}\n          className=\"relative block size-(--slider-thumb-size) shrink-0 rounded-full border-(length:--border-width-focus) border-primary bg-background after:absolute after:top-1/2 after:left-1/2 after:size-(--slider-hit-size) after:-translate-x-1/2 after:-translate-y-1/2 forced-colors:border-[CanvasText]\"\n        />\n      ))}\n    </Primitive.Root>\n  );\n}\n\nexport { Slider };\n"
+    }
+  ]
+}

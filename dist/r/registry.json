@@ -1,0 +1,1201 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "agentic",
+  "homepage": "https://tanmay6892.github.io/agentic-design-system/",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Theme",
+      "description": "Design tokens as CSS variables and Tailwind utilities. Every component depends on it."
+    },
+    {
+      "name": "cn",
+      "type": "registry:lib",
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "@agentic/theme"
+      ],
+      "files": [
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "escape",
+      "type": "registry:lib",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/lib/escape.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Sections that open in place. Based on shadcn/ui Accordion.",
+      "dependencies": [
+        "lucide-react@^1.98.0",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "AlertDialog",
+      "description": "A decision that must be answered before going on. Based on shadcn/ui AlertDialog.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/button",
+        "@agentic/cn",
+        "@agentic/escape"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "An inline message about the page or a task. Based on shadcn/ui Alert.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "approval-gate",
+      "type": "registry:ui",
+      "title": "ApprovalGate",
+      "description": "Holds an agent action until a person approves or rejects it.",
+      "dependencies": [
+        "lucide-react@^1.98.0"
+      ],
+      "registryDependencies": [
+        "@agentic/badge",
+        "@agentic/button",
+        "@agentic/card",
+        "@agentic/cn",
+        "@agentic/field"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/approval-gate.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "AspectRatio",
+      "description": "Holds a shape while media loads. Based on shadcn/ui AspectRatio.",
+      "dependencies": [
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "A file or image, with its upload state. Based on shadcn/ui Attachment.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/button",
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Who or what is acting. Based on shadcn/ui Avatar.",
+      "dependencies": [
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short status or category label.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/badge-variants.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Where this page sits. Based on shadcn/ui Breadcrumb.",
+      "dependencies": [
+        "lucide-react@^1.98.0",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bubble",
+      "type": "registry:ui",
+      "title": "Bubble",
+      "description": "The surface around what was said. Based on shadcn/ui Bubble.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/bubble.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "ButtonGroup",
+      "description": "Related actions joined into one control. Based on shadcn/ui ButtonGroup.",
+      "dependencies": [
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn",
+        "@agentic/separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Triggers an action. Keep one default button for the main action in a view.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.98.0",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button-variants.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month grid for picking a date or a range. Based on shadcn/ui Calendar, built on react-day-picker.",
+      "dependencies": [
+        "lucide-react@^1.98.0",
+        "react-day-picker@^9.14.0"
+      ],
+      "registryDependencies": [
+        "@agentic/button",
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A container for one object or one decision.",
+      "dependencies": [
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "An independent yes or no choice that applies when the form is submitted.",
+      "dependencies": [
+        "lucide-react@^1.98.0",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "CodeBlock",
+      "description": "Code, commands and diffs an agent produced or is about to run. Based on shadcn/ui CodeBlock.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.98.0"
+      ],
+      "registryDependencies": [
+        "@agentic/button",
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "dependencies": [
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A field that filters a list as you type. Based on shadcn/ui Combobox, built on Base UI.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "lucide-react@^1.98.0"
+      ],
+      "registryDependencies": [
+        "@agentic/cn",
+        "@agentic/input-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A searchable list of commands. Based on shadcn/ui Command and built on cmdk.",
+      "dependencies": [
+        "cmdk@^1.1.1",
+        "lucide-react@^1.98.0"
+      ],
+      "registryDependencies": [
+        "@agentic/cn",
+        "@agentic/dialog"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "ContextMenu",
+      "description": "Shortcuts on right click or long press. Based on shadcn/ui ContextMenu.",
+      "dependencies": [
+        "lucide-react@^1.98.0",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A modal that blocks the page until the person answers or dismisses it.",
+      "dependencies": [
+        "lucide-react@^1.98.0",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/button",
+        "@agentic/cn",
+        "@agentic/escape"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel you can swipe away. Based on shadcn/ui Drawer, built on vaul.",
+      "dependencies": [
+        "lucide-react@^1.98.0",
+        "vaul@^1.1.2"
+      ],
+      "registryDependencies": [
+        "@agentic/button",
+        "@agentic/cn",
+        "@agentic/escape"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "DropdownMenu",
+      "description": "Actions and options behind one button. Based on shadcn/ui DropdownMenu.",
+      "dependencies": [
+        "lucide-react@^1.98.0",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Nothing here yet: why, and what to do next. Based on shadcn/ui Empty.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "dependencies": [],
+      "registryDependencies": [
+        "@agentic/cn",
+        "@agentic/label"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "HoverCard",
+      "description": "A preview for mouse users. Based on shadcn/ui HoverCard.",
+      "dependencies": [
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "InputGroup",
+      "description": "A field with an icon, unit, count or button inside its border. Based on shadcn/ui InputGroup.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@agentic/button",
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "InputOTP",
+      "description": "A one-time code in separate boxes. Based on shadcn/ui InputOTP, built on input-otp.",
+      "dependencies": [
+        "input-otp@^1.5.0",
+        "lucide-react@^1.98.0"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A single line of text, used inside Field with a visible label.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "One row of media, text and actions. Based on shadcn/ui Item.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn",
+        "@agentic/separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A key or key combination. Based on shadcn/ui Kbd.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "dependencies": [
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "description": "A note between turns: a status, a system event, a date. Based on shadcn/ui Marker.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/marker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "Persistent menus for an editor-like app. Based on shadcn/ui Menubar.",
+      "dependencies": [
+        "lucide-react@^1.98.0",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "title": "MessageScroller",
+      "description": "A conversation that follows new messages and stops following when the reader scrolls up. Based on shadcn/ui MessageScroller, built on @shadcn/react.",
+      "dependencies": [
+        "@shadcn/react@^0.3.1",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.98.0"
+      ],
+      "registryDependencies": [
+        "@agentic/button",
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/message-scroller.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "One turn in a conversation: who spoke, what they said, when. Based on shadcn/ui Message.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "NativeSelect",
+      "description": "The browser picker, styled like Input. Based on shadcn/ui NativeSelect.",
+      "dependencies": [
+        "lucide-react@^1.98.0"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/native-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "NavigationMenu",
+      "description": "Top level links, some opening a panel of more links. Based on shadcn/ui NavigationMenu.",
+      "dependencies": [
+        "lucide-react@^1.98.0",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Moving through pages of records. Based on shadcn/ui Pagination.",
+      "dependencies": [
+        "lucide-react@^1.98.0"
+      ],
+      "registryDependencies": [
+        "@agentic/button",
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A small non-modal panel anchored to its trigger. Based on shadcn/ui Popover.",
+      "dependencies": [
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn",
+        "@agentic/escape"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "How much of a task is done. Based on shadcn/ui Progress.",
+      "dependencies": [
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "title": "Questionnaire",
+      "description": "The questions an agent asks before it acts, one at a time. Based on shadcn/ui Questionnaire, built on @shadcn/react.",
+      "dependencies": [
+        "@shadcn/react@^0.3.1",
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.98.0"
+      ],
+      "registryDependencies": [
+        "@agentic/button",
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/questionnaire.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "RadioGroup",
+      "description": "One choice from a short list where every option stays visible. Based on shadcn/ui RadioGroup.",
+      "dependencies": [
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "run-status",
+      "type": "registry:ui",
+      "title": "RunStatus",
+      "description": "Shows the state of one agent run and offers Stop while it can still be stopped.",
+      "dependencies": [
+        "lucide-react@^1.98.0"
+      ],
+      "registryDependencies": [
+        "@agentic/badge",
+        "@agentic/button",
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/run-status.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "ScrollArea",
+      "description": "A bounded region with styled scrollbars. Based on shadcn/ui ScrollArea.",
+      "dependencies": [
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Picks one value from a known list.",
+      "dependencies": [
+        "lucide-react@^1.98.0",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A line between groups of content. Based on shadcn/ui Separator.",
+      "dependencies": [
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A modal panel from an edge, for detail that keeps the page in view behind it. Based on shadcn/ui Sheet.",
+      "dependencies": [
+        "lucide-react@^1.98.0",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/button",
+        "@agentic/cn",
+        "@agentic/escape"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "The main navigation of an app. Based on shadcn/ui Sidebar.",
+      "dependencies": [
+        "lucide-react@^1.98.0",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/button",
+        "@agentic/cn",
+        "@agentic/input",
+        "@agentic/separator",
+        "@agentic/sheet",
+        "@agentic/skeleton",
+        "@agentic/tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "The shape of content that is still loading. Based on shadcn/ui Skeleton.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A value or range picked by feel. Based on shadcn/ui Slider.",
+      "dependencies": [
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Sonner",
+      "description": "Short messages about something that already happened. Wraps Sonner, as shadcn/ui does.",
+      "dependencies": [
+        "lucide-react@^1.98.0",
+        "sonner@^2.0.8"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sonner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Work in progress with no known length. Based on shadcn/ui Spinner.",
+      "dependencies": [
+        "lucide-react@^1.98.0"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Turns one setting on or off, effective at once.",
+      "dependencies": [
+        "lucide-react@^1.98.0",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Records compared across columns. Based on shadcn/ui Table.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Switches between views of the same object. Based on shadcn/ui Tabs.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tabs-variants.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Several lines of free text, such as instructions to an agent.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "ToggleGroup",
+      "description": "One choice or several from a short set. Based on shadcn/ui ToggleGroup.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn",
+        "@agentic/toggle"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed. Based on shadcn/ui Toggle.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toggle-variants.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A short hint shown on hover or keyboard focus. Based on shadcn/ui Tooltip.",
+      "dependencies": [
+        "radix-ui@^1.10.1"
+      ],
+      "registryDependencies": [
+        "@agentic/cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "trace",
+      "type": "registry:ui",
+      "title": "Trace",
+      "description": "The steps an agent takes: reasoning, tool calls, sources and plans. Based on shadcn/ui Trace, with Collapsible underneath.",
+      "dependencies": [
+        "lucide-react@^1.98.0"
+      ],
+      "registryDependencies": [
+        "@agentic/cn",
+        "@agentic/collapsible"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/trace.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

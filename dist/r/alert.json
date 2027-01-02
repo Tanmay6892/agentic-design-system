@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "type": "registry:ui",
+  "title": "Alert",
+  "description": "An inline message about the page or a task. Based on shadcn/ui Alert.",
+  "dependencies": [
+    "class-variance-authority@^0.7.1"
+  ],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/alert.tsx",
+      "type": "registry:ui",
+      "content": "// Adapted from shadcn/ui Alert (MIT). Put an icon first; colour must not carry the meaning alone.\nimport * as React from 'react';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '../../lib/cn';\n\nconst alertVariants = cva(\n  [\n    'grid w-full grid-cols-[minmax(0,1fr)] gap-y-inline-gap p-(--alert-padding)',\n    'rounded-(--alert-radius) border-(length:--border-width-default) bg-card text-card-foreground',\n    'has-[>svg]:grid-cols-[auto_minmax(0,1fr)] has-[>svg]:gap-x-(--alert-gap) has-[>svg]:*:not-[svg]:col-start-2 *:[svg]:col-start-1 *:[svg]:row-start-1 *:[svg]:size-(--alert-icon-size)',\n  ],\n  {\n    variants: {\n      variant: {\n        default: 'border-border *:[svg]:text-muted-foreground',\n        destructive: 'border-destructive *:[svg]:text-destructive',\n        info: 'border-info *:[svg]:text-info',\n        success: 'border-success *:[svg]:text-success',\n        warning: 'border-warning *:[svg]:text-warning',\n      },\n    },\n    defaultVariants: { variant: 'default' },\n  },\n);\n\ntype AlertProps = React.ComponentProps<'div'> &\n  VariantProps<typeof alertVariants> & {\n    /** Set when the message appears after the page has loaded, so it is announced. */\n    announce?: boolean;\n  };\n\nfunction Alert({ className, variant = 'default', announce = false, ...props }: AlertProps) {\n  return (\n    <div\n      data-slot=\"alert\"\n      data-variant={variant}\n      role={announce ? (variant === 'destructive' ? 'alert' : 'status') : undefined}\n      className={cn(alertVariants({ variant }), className)}\n      {...props}\n    />\n  );\n}\n\nfunction AlertTitle({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div data-slot=\"alert-title\" className={cn('type-label min-w-0 wrap-break-word', className)} {...props} />;\n}\n\nfunction AlertDescription({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div data-slot=\"alert-description\" className={cn('type-body-dense min-w-0 wrap-break-word text-muted-foreground', className)} {...props} />;\n}\n\nfunction AlertAction({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div data-slot=\"alert-action\" className={cn('flex flex-wrap gap-inline-gap', className)} {...props} />;\n}\n\nexport { Alert, AlertAction, AlertDescription, AlertTitle };\n"
+    }
+  ]
+}

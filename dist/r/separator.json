@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "type": "registry:ui",
+  "title": "Separator",
+  "description": "A line between groups of content. Based on shadcn/ui Separator.",
+  "dependencies": [
+    "radix-ui@^1.10.1"
+  ],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/separator.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui Separator (MIT). Decorative by default; pass decorative={false} when it carries meaning.\nimport * as React from 'react';\nimport { Separator as Primitive } from 'radix-ui';\nimport { cn } from '../../lib/cn';\n\nfunction Separator({ className, orientation = 'horizontal', decorative = true, ...props }: React.ComponentProps<typeof Primitive.Root>) {\n  return (\n    <Primitive.Root\n      data-slot=\"separator\"\n      decorative={decorative}\n      orientation={orientation}\n      className={cn(\n        'shrink-0 bg-border forced-colors:bg-[CanvasText]',\n        'data-[orientation=horizontal]:h-(--separator-thickness) data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-(--separator-thickness) data-[orientation=vertical]:self-stretch',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Separator };\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-group",
+  "type": "registry:ui",
+  "title": "ButtonGroup",
+  "description": "Related actions joined into one control. Based on shadcn/ui ButtonGroup.",
+  "dependencies": [
+    "radix-ui@^1.10.1"
+  ],
+  "registryDependencies": [
+    "@agentic/cn",
+    "@agentic/separator"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/button-group.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui ButtonGroup (MIT). Related actions joined into one control.\nimport * as React from 'react';\nimport { Slot } from 'radix-ui';\nimport { cn } from '../../lib/cn';\nimport { Separator } from './separator';\n\nconst orientations = {\n  horizontal: '[&>*:not(:first-child)]:rounded-l-none [&>*:not(:first-child)]:border-l-0 [&>*:not(:last-child)]:rounded-r-none',\n  vertical: 'flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:first-child)]:border-t-0 [&>*:not(:last-child)]:rounded-b-none',\n};\n\n// Give the group an aria-label.\nfunction ButtonGroup({ className, orientation = 'horizontal', ...props }: React.ComponentProps<'div'> & { orientation?: keyof typeof orientations }) {\n  return (\n    <div\n      role=\"group\"\n      data-slot=\"button-group\"\n      data-orientation={orientation}\n      className={cn(\n        'flex w-fit max-w-full items-stretch has-[>[data-slot=button-group]]:gap-(--button-group-gap) [&>*]:min-w-0 [&>*]:shrink [&>*:focus-visible]:relative [&>*:focus-visible]:z-sticky [&>input]:flex-1',\n        orientations[orientation],\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction ButtonGroupText({ className, asChild = false, ...props }: React.ComponentProps<'div'> & { asChild?: boolean }) {\n  const Comp = asChild ? Slot.Root : 'div';\n  return (\n    <Comp\n      data-slot=\"button-group-text\"\n      className={cn('flex items-center gap-inline-gap rounded-(--button-radius) border-(length:--border-width-default) border-input bg-muted px-(--button-padding-x) type-label [&_svg]:size-(--size-icon)', className)}\n      {...props}\n    />\n  );\n}\n\n// Divides filled buttons, which have no visible border of their own.\nfunction ButtonGroupSeparator({ className, orientation = 'vertical', ...props }: React.ComponentProps<typeof Separator>) {\n  return <Separator data-slot=\"button-group-separator\" orientation={orientation} className={cn('bg-input', className)} {...props} />;\n}\n\nexport { ButtonGroup, ButtonGroupSeparator, ButtonGroupText };\n"
+    }
+  ]
+}

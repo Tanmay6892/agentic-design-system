@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "Tooltip",
+  "description": "A short hint shown on hover or keyboard focus. Based on shadcn/ui Tooltip.",
+  "dependencies": [
+    "radix-ui@^1.10.1"
+  ],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/tooltip.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui Tooltip (MIT). A short hint on hover or focus. Never the only place for information.\nimport * as React from 'react';\nimport { Tooltip as Primitive } from 'radix-ui';\nimport { cn } from '../../lib/cn';\n\nfunction TooltipProvider({ delayDuration = 0, ...props }: React.ComponentProps<typeof Primitive.Provider>) {\n  return <Primitive.Provider delayDuration={delayDuration} {...props} />;\n}\n\nfunction Tooltip(props: React.ComponentProps<typeof Primitive.Root>) {\n  return <Primitive.Root {...props} />;\n}\n\nfunction TooltipTrigger(props: React.ComponentProps<typeof Primitive.Trigger>) {\n  return <Primitive.Trigger data-slot=\"tooltip-trigger\" {...props} />;\n}\n\nfunction TooltipContent({ className, sideOffset = 0, children, ...props }: React.ComponentProps<typeof Primitive.Content>) {\n  return (\n    <Primitive.Portal>\n      <Primitive.Content\n        data-slot=\"tooltip-content\"\n        sideOffset={sideOffset}\n        className={cn(\n          'z-toast inline-flex w-fit max-w-[min(var(--tooltip-max-width),var(--radix-tooltip-content-available-width))] items-center gap-inline-gap wrap-break-word',\n          // the clear border shows as an edge in high contrast\n          'rounded-(--tooltip-radius) border-(length:--border-width-default) border-transparent bg-foreground px-(--tooltip-padding-x) py-(--tooltip-padding-y) type-caption text-background',\n          'transition-enter starting:opacity-0',\n          className,\n        )}\n        {...props}\n      >\n        {children}\n        <Primitive.Arrow className=\"fill-foreground\" />\n      </Primitive.Content>\n    </Primitive.Portal>\n  );\n}\n\nexport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger };\n"
+    }
+  ]
+}

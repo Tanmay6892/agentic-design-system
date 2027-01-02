@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cn",
+  "type": "registry:lib",
+  "dependencies": [
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "@agentic/theme"
+  ],
+  "files": [
+    {
+      "path": "src/lib/cn.ts",
+      "type": "registry:lib",
+      "content": "// Class merging that knows this system's custom utilities, so a later class replaces an earlier one.\n// Components import cn from here, never from 'cn' directly. Add new custom utilities to this list.\nimport { createCn } from 'cn/config';\n\nexport const cn = createCn<'type'>({\n  extend: {\n    theme: {\n      spacing: ['control-x', 'control-y', 'inline-gap', 'stack-gap', 'surface-padding', 'section-gap'],\n      radius: ['control', 'surface', 'overlay', 'sharp'],\n    },\n    classGroups: {\n      type: [{ type: ['page-title', 'surface-title', 'body', 'body-dense', 'label', 'caption', 'code'] }],\n      h: [{ h: ['control-sm', 'control-md', 'control-lg'] }],\n      size: [{ size: ['icon'] }],\n      z: [{ z: ['sticky', 'overlay', 'modal', 'toast'] }],\n      opacity: [{ opacity: ['disabled'] }],\n      duration: [{ duration: ['fast', 'base', 'slow'] }],\n      transition: [{ transition: ['feedback', 'enter', 'exit', 'reveal'] }],\n    },\n    // A type style sets all of these, so it replaces earlier ones. A later single class still overrides it.\n    conflictingClassGroups: { type: ['font-size', 'font-weight', 'font-family', 'leading', 'tracking'] },\n  },\n});\n"
+    }
+  ]
+}
