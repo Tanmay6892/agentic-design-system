@@ -296,6 +296,30 @@
   --accordion-radius: var(--radius-control);
   --accordion-padding-y: var(--space-3);
   --accordion-gap: var(--space-stack-gap);
+  --separator-thickness: var(--border-width-default);
+  --kbd-radius: var(--radius-control);
+  --kbd-min-size: var(--space-6);
+  --kbd-padding-x: var(--space-1);
+  --item-radius: var(--radius-control);
+  --item-padding: var(--space-3);
+  --item-padding-xs: var(--space-2);
+  --item-gap: var(--space-stack-gap);
+  --item-media-size: var(--size-control-md);
+  --input-group-radius: var(--radius-control);
+  --input-group-height: var(--size-control-md);
+  --input-group-padding-x: var(--space-control-x);
+  --button-group-gap: var(--space-inline-gap);
+  --toggle-radius: var(--radius-control);
+  --toggle-height: var(--size-control-md);
+  --toggle-height-sm: var(--size-control-sm);
+  --toggle-height-lg: var(--size-control-lg);
+  --toggle-padding-x: var(--space-3);
+  --slider-track-size: var(--space-2);
+  --slider-thumb-size: var(--size-icon);
+  --slider-hit-size: var(--size-target-min);
+  --slider-min-length: var(--size-chip-min);
+  --breadcrumb-gap: var(--space-inline-gap);
+  --pagination-gap: var(--space-1);
   --background: var(--palette-neutral-0);
   --foreground: var(--palette-neutral-950);
   --card: var(--palette-neutral-0);
@@ -446,6 +470,10 @@
   --table-radius: 0px;
   --skeleton-radius: 0px;
   --accordion-radius: 0px;
+  --kbd-radius: 0px;
+  --item-radius: 0px;
+  --input-group-radius: 0px;
+  --toggle-radius: 0px;
 }
 
 :focus-visible {

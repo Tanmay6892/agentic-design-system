@@ -42,6 +42,16 @@ Foundations for products where people supervise AI agents.
 | A wait with no known length | Spinner |
 | Showing who or what is acting | Avatar |
 | Sections opened in place | Accordion |
+| A line between groups | Separator |
+| Showing a keyboard shortcut | Kbd |
+| A row of media, text and actions | Item |
+| A field with icons, units or buttons inside | InputGroup |
+| Related actions joined together | ButtonGroup |
+| A button that stays pressed | Toggle |
+| A short set of view or filter choices | ToggleGroup |
+| A value or range picked by feel | Slider |
+| Where a page sits | Breadcrumb |
+| Pages of records | Pagination |
 
 ## Content
 Say what the agent will do, what it affects and whether it can be undone. For example: "Delete 12 draft records. This can't be undone."
