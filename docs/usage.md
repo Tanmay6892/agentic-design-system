@@ -24,6 +24,14 @@ Foundations for products where people supervise AI agents.
 | Hold an action for a person | ApprovalGate |
 | Block the page for a short task | Dialog |
 | Group one object | Card |
+| A conversation | MessageScroller, Message, Bubble |
+| A note between turns | Marker |
+| A file and its upload state | Attachment |
+| Code, commands, diffs | CodeBlock |
+| An agent asks before acting | Questionnaire |
+| Nothing to show yet | Empty |
+| Confirm something destructive | AlertDialog |
+| Short hint on a control | Tooltip |
 
 ## Content
 Say what the agent will do, what it affects and whether it can be undone. For example: "Delete 12 draft records. This can't be undone."

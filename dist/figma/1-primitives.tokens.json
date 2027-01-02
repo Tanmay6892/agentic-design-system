@@ -950,6 +950,30 @@
         "unit": "px"
       },
       "$description": "Primitive size. Use: tallest option list before it scrolls. Don't: use for page panels."
+    },
+    "narrow": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Primitive size. Use: compact confirmations and tooltips. Don't: put forms in it."
+    },
+    "tile": {
+      "$type": "dimension",
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      },
+      "$description": "Primitive size. Use: width of a vertical file tile. Don't: use for text cards."
+    },
+    "chip-min": {
+      "$type": "dimension",
+      "$value": {
+        "value": 160,
+        "unit": "px"
+      },
+      "$description": "Primitive size. Use: narrowest horizontal file chip. Don't: squeeze a file name below it."
     }
   }
 }
