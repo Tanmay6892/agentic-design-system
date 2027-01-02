@@ -5,6 +5,7 @@ import * as React from 'react';
 import { X } from 'lucide-react';
 import { Dialog as Primitive } from 'radix-ui';
 import { cn } from '../../lib/cn';
+import { keepForList } from '../../lib/escape';
 import { Button } from './button';
 
 function Sheet(props: React.ComponentProps<typeof Primitive.Root>) {
@@ -40,6 +41,7 @@ function SheetContent({ className, children, side = 'right', showCloseButton = t
           className,
         )}
         {...props}
+        onEscapeKeyDown={keepForList(props.onEscapeKeyDown)}
       >
         {children}
         {showCloseButton && (

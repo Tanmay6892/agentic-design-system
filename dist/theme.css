@@ -355,6 +355,16 @@
   --drawer-handle-width: var(--size-control-lg);
   --drawer-handle-height: var(--space-1);
   --drawer-scrim-opacity: var(--opacity-scrim);
+  --calendar-radius: var(--radius-overlay);
+  --calendar-padding: var(--space-stack-gap);
+  --calendar-gap: var(--space-stack-gap);
+  --calendar-cell-size: var(--size-control-sm);
+  --calendar-cell-radius: var(--radius-control);
+  --combobox-radius: var(--radius-control);
+  --combobox-padding: var(--space-1);
+  --combobox-item-height: var(--size-control-sm);
+  --combobox-max-height: var(--size-listbox-max);
+  --combobox-chip-height: var(--size-target-min);
   --background: var(--palette-neutral-0);
   --foreground: var(--palette-neutral-950);
   --card: var(--palette-neutral-0);
@@ -696,6 +706,8 @@
   --native-select-radius: 0px;
   --input-otp-radius: 0px;
   --drawer-radius: 0px;
+  --calendar-radius: 0px;
+  --combobox-radius: 0px;
 }
 
 :focus-visible {

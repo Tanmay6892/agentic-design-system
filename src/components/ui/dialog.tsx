@@ -5,6 +5,7 @@ import * as React from 'react';
 import { X } from 'lucide-react';
 import { Dialog as DialogPrimitive } from 'radix-ui';
 import { cn } from '../../lib/cn';
+import { keepForList } from '../../lib/escape';
 import { Button } from './button';
 
 const Dialog = DialogPrimitive.Root;
@@ -45,10 +46,10 @@ function DialogContent({ className, children, showCloseButton = true, alert = fa
         data-slot="dialog-content"
         role={alert ? 'alertdialog' : 'dialog'}
         aria-busy={busy || undefined}
-        onEscapeKeyDown={(event) => {
+        onEscapeKeyDown={keepForList((event) => {
           if (busy) event.preventDefault();
           else onEscapeKeyDown?.(event);
-        }}
+        })}
         onInteractOutside={(event) => {
           if (busy || alert) event.preventDefault();
           else onInteractOutside?.(event);

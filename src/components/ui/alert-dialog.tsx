@@ -6,6 +6,7 @@ import * as React from 'react';
 import type { VariantProps } from 'class-variance-authority';
 import { AlertDialog as Primitive } from 'radix-ui';
 import { cn } from '../../lib/cn';
+import { keepForList } from '../../lib/escape';
 import { Button } from './button';
 import type { buttonVariants } from './button-variants';
 
@@ -41,6 +42,7 @@ function AlertDialogContent({ className, size = 'default', ...props }: React.Com
           className,
         )}
         {...props}
+        onEscapeKeyDown={keepForList(props.onEscapeKeyDown)}
       />
     </AlertDialogPortal>
   );
