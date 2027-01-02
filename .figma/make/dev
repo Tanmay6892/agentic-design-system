@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# The code layer preview is Storybook. FIGMA_PREVIEW relaxes the host and frame checks in .storybook/main.js.
+npm run tokens
+FIGMA_PREVIEW=1 exec npx storybook dev -p "${PORT:-6006}" -h 0.0.0.0 --ci --no-open --exact-port
