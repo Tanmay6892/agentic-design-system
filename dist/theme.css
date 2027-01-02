@@ -72,6 +72,7 @@
   --radius-step-xl: 14px;
   --radius-step-none: 0px;
   --radius-step-xs: 4px;
+  --radius-step-full: 9999px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -98,6 +99,10 @@
   --size-control-sm: 2rem;
   --size-control-md: 2.25rem;
   --size-control-lg: 2.5rem;
+  --size-switch-width: 2.25rem;
+  --size-switch-height: 1.25rem;
+  --size-textarea-min: 5rem;
+  --size-listbox-max: 20rem;
   --space-control-x: var(--space-3);
   --space-control-y: var(--space-1);
   --space-inline-gap: var(--space-2);
@@ -179,6 +184,21 @@
   --dialog-gap: var(--space-stack-gap);
   --dialog-max-width: var(--size-measure);
   --dialog-scrim-opacity: var(--opacity-scrim);
+  --textarea-radius: var(--radius-control);
+  --textarea-padding-x: var(--space-control-x);
+  --textarea-padding-y: var(--space-2);
+  --textarea-min-height: var(--size-textarea-min);
+  --select-radius: var(--radius-control);
+  --select-height: var(--size-control-md);
+  --select-padding-x: var(--space-control-x);
+  --select-content-padding: var(--space-1);
+  --select-item-height: var(--size-control-sm);
+  --select-max-height: var(--size-listbox-max);
+  --switch-radius: var(--radius-step-full);
+  --switch-width: var(--size-switch-width);
+  --switch-height: var(--size-switch-height);
+  --switch-thumb: var(--size-icon);
+  --switch-hit-padding: var(--space-1);
   --background: var(--palette-neutral-0);
   --foreground: var(--palette-neutral-950);
   --card: var(--palette-neutral-0);
@@ -333,6 +353,7 @@
   --radius-xl: var(--radius-step-xl);
   --radius-none: var(--radius-step-none);
   --radius-xs: var(--radius-step-xs);
+  --radius-full: var(--radius-step-full);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -488,6 +509,9 @@
   --badge-radius: 0px;
   --card-radius: 0px;
   --dialog-radius: 0px;
+  --textarea-radius: 0px;
+  --select-radius: 0px;
+  --switch-radius: 0px;
 }
 
 :focus-visible {
