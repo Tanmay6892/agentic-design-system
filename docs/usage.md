@@ -13,12 +13,25 @@ Foundations for products where people supervise AI agents.
 | Do something | Button |
 | One line of text, several lines | Input, Textarea |
 | One of a list | Select |
+| One of a few, all visible | RadioGroup |
 | Yes or no on submit, setting applied at once | Checkbox, Switch |
 | Label a state | Badge |
 | State of an agent run | RunStatus |
+| How much is done | Progress |
+| Steps, tool calls, sources | Trace |
+| Message about the page or a task | Alert |
+| Views of one object | Tabs |
 | Hold an action for a person | ApprovalGate |
 | Block the page for a short task | Dialog |
 | Group one object | Card |
+| A conversation | MessageScroller, Message, Bubble |
+| A note between turns | Marker |
+| A file and its upload state | Attachment |
+| Code, commands, diffs | CodeBlock |
+| An agent asks before acting | Questionnaire |
+| Nothing to show yet | Empty |
+| Confirm something destructive | AlertDialog |
+| Short hint on a control | Tooltip |
 
 ## Content
 Say what the agent will do, what it affects and whether it can be undone. For example: "Delete 12 draft records. This can't be undone."

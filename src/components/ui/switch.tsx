@@ -20,6 +20,7 @@ function Switch({ className, loading = false, onClick, ...props }: SwitchProps) 
         'rounded-(--switch-radius) border-(length:--border-width-focus) border-transparent bg-input transition-feedback',
         'after:absolute after:inset-[calc(-1*var(--switch-hit-padding))]',
         'enabled:hover:bg-muted-foreground data-[state=checked]:bg-primary enabled:data-[state=checked]:hover:bg-primary-hover',
+        'forced-colors:data-[state=checked]:forced-color-adjust-none forced-colors:data-[state=checked]:bg-[Highlight] forced-colors:focus-visible:outline-[CanvasText]',
         'disabled:cursor-not-allowed disabled:opacity-disabled aria-busy:cursor-progress',
         className,
       )}
@@ -34,7 +35,7 @@ function Switch({ className, loading = false, onClick, ...props }: SwitchProps) 
     >
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
-        className="grid place-content-center size-(--switch-thumb) rounded-(--switch-radius) bg-background text-foreground transition-feedback data-[state=checked]:translate-x-[calc(var(--switch-width)-var(--switch-height))] data-[state=checked]:bg-primary-foreground data-[state=checked]:text-primary"
+        className="grid place-content-center size-(--switch-thumb) rounded-(--switch-radius) bg-background text-foreground transition-feedback data-[state=checked]:translate-x-[calc(var(--switch-width)-var(--switch-height))] data-[state=checked]:bg-primary-foreground data-[state=checked]:text-primary forced-colors:forced-color-adjust-none forced-colors:bg-[CanvasText] forced-colors:text-[Canvas] forced-colors:data-[state=checked]:bg-[HighlightText] forced-colors:data-[state=checked]:text-[Highlight]"
       >
         {loading && <LoaderCircle aria-hidden="true" className="size-(--switch-thumb) animate-spin motion-reduce:animate-none" />}
       </SwitchPrimitive.Thumb>
