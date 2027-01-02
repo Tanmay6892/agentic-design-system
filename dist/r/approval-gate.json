@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "approval-gate",
+  "type": "registry:ui",
+  "title": "ApprovalGate",
+  "description": "Holds an agent action until a person approves or rejects it.",
+  "dependencies": [
+    "lucide-react@^1.98.0"
+  ],
+  "registryDependencies": [
+    "@agentic/badge",
+    "@agentic/button",
+    "@agentic/card",
+    "@agentic/cn",
+    "@agentic/field"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/approval-gate.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// A human decision before the agent acts. States the action, what it affects and whether it can be undone.\nimport * as React from 'react';\nimport { TriangleAlert } from 'lucide-react';\nimport { cn } from '../../lib/cn';\nimport { Badge } from './badge';\nimport { Button } from './button';\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './card';\nimport { FieldError } from './field';\n\ntype ApprovalGateProps = Omit<React.ComponentProps<'div'>, 'title'> & {\n  /** The action, as a question or statement. */\n  title: string;\n  /** What it affects. */\n  affects: React.ReactNode;\n  /** Whether and how it can be undone. */\n  reversibility: React.ReactNode;\n  irreversible?: boolean;\n  /** Names the action: \"Delete 12 records\", not \"Approve\". */\n  confirmLabel: string;\n  rejectLabel?: string;\n  status?: 'pending' | 'submitting' | 'approved' | 'rejected';\n  /** Why the last attempt did not go through. */\n  error?: string;\n  /** Match the page's outline. */\n  headingLevel?: 2 | 3 | 4;\n  onApprove: () => void;\n  onReject: () => void;\n};\n\nfunction ApprovalGate({ className, title, affects, reversibility, irreversible = false, confirmLabel, rejectLabel = 'Reject', status = 'pending', error, headingLevel = 3, onApprove, onReject, children, ...props }: ApprovalGateProps) {\n  const titleId = React.useId();\n  const outcome = React.useRef<HTMLDivElement>(null);\n  const previous = React.useRef(status);\n  const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';\n  const decided = status === 'approved' || status === 'rejected';\n  const busy = status === 'submitting';\n\n  React.useEffect(() => {\n    // The buttons are gone after a decision: move focus to the result, but never on first render.\n    if (previous.current !== status && (status === 'approved' || status === 'rejected')) outcome.current?.focus();\n    previous.current = status;\n  }, [status]);\n\n  return (\n    <Card\n      data-slot=\"approval-gate\"\n      data-status={status}\n      role=\"group\"\n      aria-labelledby={titleId}\n      aria-busy={busy || undefined}\n      className={cn(\n        'w-full max-w-(--approval-gate-max-width) rounded-(--approval-gate-radius) gap-(--approval-gate-gap) [--card-inset:var(--approval-gate-padding)]',\n        irreversible && !decided && 'border-warning',\n        className,\n      )}\n      {...props}\n    >\n      <CardHeader>\n        {irreversible && !decided && (\n          <Badge variant=\"warning\" className=\"mb-(--approval-gate-gap)\">\n            <TriangleAlert aria-hidden=\"true\" /> Review needed\n          </Badge>\n        )}\n        <CardTitle><Heading id={titleId}>{title}</Heading></CardTitle>\n        <CardDescription>{affects}</CardDescription>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-(--approval-gate-gap)\">\n        <p className={irreversible ? 'text-destructive' : undefined}>{reversibility}</p>\n        {children}\n        <FieldError>{decided ? undefined : error}</FieldError>\n      </CardContent>\n      <CardFooter className=\"rounded-b-(--approval-gate-radius)\">\n        {decided ? (\n          <div ref={outcome} role=\"status\" tabIndex={-1} className=\"flex items-center gap-inline-gap\">\n            <Badge variant={status === 'approved' ? 'success' : 'secondary'}>{status === 'approved' ? 'Approved' : 'Rejected'}</Badge>\n          </div>\n        ) : (\n          <>\n            {/* The safe choice comes first. */}\n            <Button variant=\"outline\" disabled={busy} onClick={onReject}>{rejectLabel}</Button>\n            <Button variant={irreversible ? 'destructive' : 'default'} loading={busy} onClick={onApprove}>{confirmLabel}</Button>\n          </>\n        )}\n      </CardFooter>\n    </Card>\n  );\n}\n\nexport { ApprovalGate };\n"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "escape",
+  "type": "registry:lib",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/lib/escape.ts",
+      "type": "registry:lib",
+      "content": "// Radix hears Escape before the field does. While a Combobox list is open, Escape belongs to the list, not the panel around it.\nexport function keepForList(handler?: (event: KeyboardEvent) => void) {\n  return (event: KeyboardEvent) => {\n    if ((event.target as HTMLElement | null)?.matches?.('[data-combobox][aria-expanded=\"true\"]')) event.preventDefault();\n    handler?.(event);\n  };\n}\n"
+    }
+  ]
+}

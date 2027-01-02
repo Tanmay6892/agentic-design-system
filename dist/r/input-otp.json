@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-otp",
+  "type": "registry:ui",
+  "title": "InputOTP",
+  "description": "A one-time code in separate boxes. Based on shadcn/ui InputOTP, built on input-otp.",
+  "dependencies": [
+    "input-otp@^1.5.0",
+    "lucide-react@^1.98.0"
+  ],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/input-otp.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui InputOTP (MIT). A one-time code in separate boxes, typed into one real field.\nimport * as React from 'react';\nimport { OTPInput, OTPInputContext } from 'input-otp';\nimport { Minus } from 'lucide-react';\nimport { cn } from '../../lib/cn';\n\n// Needs an aria-label or a visible label. Paste and browser code autofill work.\nfunction InputOTP({ className, containerClassName, value, defaultValue, onChange, ...props }: React.ComponentProps<typeof OTPInput> & { containerClassName?: string }) {\n  // input-otp always sets `value` on its field and also passes `defaultValue` through, which React rejects.\n  // Holding the uncontrolled value here means only `value` ever reaches the field.\n  const [own, setOwn] = React.useState(() => String(defaultValue ?? ''));\n  return (\n    <OTPInput\n      data-slot=\"input-otp\"\n      containerClassName={cn('flex w-full max-w-fit items-center gap-inline-gap has-disabled:opacity-disabled', containerClassName)}\n      spellCheck={false}\n      // the slots show focus; the real field is invisible\n      className={cn('forced-color-adjust-none disabled:cursor-not-allowed focus-visible:outline-hidden!', className)}\n      {...(props as React.ComponentProps<typeof OTPInput>)}\n      value={value ?? own}\n      onChange={(next: string) => {\n        setOwn(next);\n        onChange?.(next);\n      }}\n    />\n  );\n}\n\nfunction InputOTPGroup({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div data-slot=\"input-otp-group\" className={cn('flex min-w-0 items-center', className)} {...props} />;\n}\n\nfunction InputOTPSlot({ index, className, ...props }: React.ComponentProps<'div'> & { index: number }) {\n  const slot = React.useContext(OTPInputContext)?.slots[index];\n  return (\n    <div\n      data-slot=\"input-otp-slot\"\n      data-active={slot?.isActive}\n      className={cn(\n        'relative flex h-(--input-otp-slot-size) w-(--input-otp-slot-size) min-w-0 items-center justify-center bg-background type-body tabular-nums',\n        'border-y-(length:--border-width-default) border-r-(length:--border-width-default) border-input first:rounded-l-(--input-otp-radius) first:border-l-(length:--border-width-default) last:rounded-r-(--input-otp-radius)',\n        'aria-invalid:border-destructive data-[active=true]:z-sticky data-[active=true]:outline-(length:--border-width-focus) data-[active=true]:outline-ring data-[active=true]:outline-solid',\n        className,\n      )}\n      {...props}\n    >\n      {slot?.char}\n      {slot?.hasFakeCaret && <span aria-hidden=\"true\" className=\"pointer-events-none absolute h-(--size-icon) w-(--border-width-default) animate-pulse bg-foreground motion-reduce:animate-none\" />}\n    </div>\n  );\n}\n\nfunction InputOTPSeparator({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div data-slot=\"input-otp-separator\" aria-hidden=\"true\" className={cn('flex shrink items-center [&_svg]:size-(--size-icon)', className)} {...props}>\n      <Minus />\n    </div>\n  );\n}\n\nexport { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot };\n"
+    }
+  ]
+}

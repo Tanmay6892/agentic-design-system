@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "type": "registry:ui",
+  "title": "Input",
+  "description": "A single line of text, used inside Field with a visible label.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/input.tsx",
+      "type": "registry:ui",
+      "content": "// Adapted from shadcn/ui Input (MIT). Every style value comes from a design token.\nimport * as React from 'react';\nimport { cn } from '../../lib/cn';\n\nconst sizes = {\n  sm: 'h-(--size-control-sm)',\n  default: 'h-(--input-height)',\n  lg: 'h-(--size-control-lg)',\n};\n\n// `size` replaces the native character-width attribute; set width with a class.\nfunction Input({ className, type, size = 'default', ...props }: Omit<React.ComponentProps<'input'>, 'size'> & { size?: keyof typeof sizes }) {\n  return (\n    <input\n      type={type}\n      data-slot=\"input\"\n      data-size={size}\n      className={cn(\n        'w-full min-w-0 px-(--input-padding-x) py-(--input-padding-y)',\n        'rounded-(--input-radius) border-(length:--border-width-default) border-input bg-background text-foreground',\n        // body (16px) on small screens stops iOS zooming on focus\n        'type-body md:type-body-dense placeholder:text-muted-foreground transition-feedback',\n        'enabled:hover:border-muted-foreground read-only:bg-muted read-only:enabled:hover:border-input',\n        'disabled:pointer-events-none disabled:opacity-disabled aria-invalid:border-destructive aria-invalid:enabled:hover:border-destructive',\n        sizes[size],\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Input };\n"
+    }
+  ]
+}

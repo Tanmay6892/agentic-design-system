@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "type": "registry:ui",
+  "title": "Card",
+  "description": "A container for one object or one decision.",
+  "dependencies": [
+    "radix-ui@^1.10.1"
+  ],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/card.tsx",
+      "type": "registry:ui",
+      "content": "// Adapted from shadcn/ui Card (MIT). Every style value comes from a design token.\nimport * as React from 'react';\nimport { Slot } from 'radix-ui';\nimport { cn } from '../../lib/cn';\n\ntype Div = React.ComponentProps<'div'>;\n\ntype CardProps = Div & {\n  size?: 'default' | 'sm';\n  /** Hover and pressed styles. Use with asChild on a link or button, with no other controls inside. */\n  interactive?: boolean;\n  /** Visual only. Also set aria-pressed or aria-current on the element. */\n  selected?: boolean;\n  asChild?: boolean;\n};\n\nfunction Card({ className, size = 'default', interactive = false, selected = false, asChild = false, ...props }: CardProps) {\n  const Comp = asChild ? Slot.Root : 'div';\n  return (\n    <Comp\n      data-slot=\"card\"\n      data-size={size}\n      data-selected={selected || undefined}\n      className={cn(\n        'group/card flex flex-col gap-(--card-gap) py-(--card-inset) [--card-inset:var(--card-padding)] data-[size=sm]:[--card-inset:var(--card-padding-sm)]',\n        'rounded-(--card-radius) border-(length:--border-width-default) border-border bg-card text-card-foreground',\n        'has-data-[slot=card-footer]:pb-0',\n        interactive && 'w-full text-left cursor-pointer transition-feedback hover:border-input hover:bg-accent active:bg-accent',\n        // 2px edge, so selection does not rely on the colour of a hairline\n        selected && 'border-primary ring-1 ring-primary hover:border-primary forced-colors:border-2 forced-colors:border-[Highlight]',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction CardHeader({ className, ...props }: Div) {\n  return <div data-slot=\"card-header\" className={cn('@container/card-header grid auto-rows-min items-start gap-x-(--card-gap) px-(--card-inset) has-data-[slot=card-action]:grid-cols-[minmax(0,1fr)_auto]', className)} {...props} />;\n}\n\n/** Wrap the text in the heading level that fits the page. */\nfunction CardTitle({ className, ...props }: Div) {\n  return <div data-slot=\"card-title\" className={cn('type-surface-title col-start-1 min-w-0 wrap-break-word', className)} {...props} />;\n}\n\nfunction CardDescription({ className, ...props }: Div) {\n  return <div data-slot=\"card-description\" className={cn('type-body-dense col-start-1 min-w-0 text-muted-foreground', className)} {...props} />;\n}\n\nfunction CardAction({ className, ...props }: Div) {\n  return <div data-slot=\"card-action\" className={cn('col-start-2 row-span-2 row-start-1 self-start justify-self-end @max-[18rem]/card-header:col-start-1 @max-[18rem]/card-header:row-span-1 @max-[18rem]/card-header:row-start-auto @max-[18rem]/card-header:justify-self-start', className)} {...props} />;\n}\n\nfunction CardContent({ className, ...props }: Div) {\n  return <div data-slot=\"card-content\" className={cn('px-(--card-inset) type-body-dense', className)} {...props} />;\n}\n\nfunction CardFooter({ className, ...props }: Div) {\n  return (\n    <div\n      data-slot=\"card-footer\"\n      className={cn('flex flex-wrap items-center gap-inline-gap p-(--card-inset) rounded-b-(--card-radius) border-t-(length:--border-width-default) border-border bg-muted text-muted-foreground', className)}\n      {...props}\n    />\n  );\n}\n\nexport { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle };\n"
+    }
+  ]
+}

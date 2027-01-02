@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "description": "The shape of content that is still loading. Based on shadcn/ui Skeleton.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/skeleton.tsx",
+      "type": "registry:ui",
+      "content": "// Adapted from shadcn/ui Skeleton (MIT). The shape of content that is loading. Say \"loading\" once, on the region.\nimport * as React from 'react';\nimport { cn } from '../../lib/cn';\n\nfunction Skeleton({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      aria-hidden=\"true\"\n      // the clear border keeps the shape visible in high contrast\n      className={cn('rounded-(--skeleton-radius) border-(length:--border-width-default) border-transparent bg-muted motion-safe:animate-pulse', className)}\n      {...props}\n    />\n  );\n}\n\nexport { Skeleton };\n"
+    }
+  ]
+}

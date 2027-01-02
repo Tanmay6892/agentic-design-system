@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "type": "registry:ui",
+  "title": "Kbd",
+  "description": "A key or key combination. Based on shadcn/ui Kbd.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/kbd.tsx",
+      "type": "registry:ui",
+      "content": "// Adapted from shadcn/ui Kbd (MIT). Shows a key; binding it is the app's job.\nimport * as React from 'react';\nimport { cn } from '../../lib/cn';\n\nfunction Kbd({ className, ...props }: React.ComponentProps<'kbd'>) {\n  return (\n    <kbd\n      data-slot=\"kbd\"\n      className={cn(\n        'inline-flex min-h-(--kbd-min-size) w-fit min-w-(--kbd-min-size) items-center justify-center px-(--kbd-padding-x) font-sans',\n        'rounded-(--kbd-radius) border-(length:--border-width-default) border-border bg-muted type-caption text-muted-foreground select-none',\n        'in-data-[slot=tooltip-content]:bg-transparent in-data-[slot=tooltip-content]:text-background [&_svg]:size-(--size-icon)',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction KbdGroup({ className, ...props }: React.ComponentProps<'kbd'>) {\n  return <kbd data-slot=\"kbd-group\" className={cn('inline-flex items-center gap-inline-gap font-sans', className)} {...props} />;\n}\n\nexport { Kbd, KbdGroup };\n"
+    }
+  ]
+}

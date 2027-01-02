@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:ui",
+  "title": "Button",
+  "description": "Triggers an action. Keep one default button for the main action in a view.",
+  "dependencies": [
+    "class-variance-authority@^0.7.1",
+    "lucide-react@^1.98.0",
+    "radix-ui@^1.10.1"
+  ],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/button-variants.ts",
+      "type": "registry:ui",
+      "content": "// Button classes. Kept outside button.tsx so Server Components can call buttonVariants().\nimport { cva } from 'class-variance-authority';\n\nexport const buttonVariants = cva(\n  [\n    'inline-flex shrink-0 items-center justify-center gap-inline-gap max-w-full text-center select-none',\n    'rounded-(--button-radius) border-(length:--border-width-default) border-transparent',\n    'min-h-(--button-min-height) transition-feedback',\n    'disabled:pointer-events-none disabled:opacity-disabled',\n    // Links (asChild) have no :disabled, so they get a data attribute.\n    'data-disabled:pointer-events-none data-disabled:opacity-disabled',\n    'aria-busy:cursor-progress',\n    // While loading, the spinner takes the place of the label's icon.\n    'aria-busy:[&>svg:not([data-slot=spinner])]:hidden',\n    '[&_svg]:pointer-events-none [&_svg]:size-(--size-icon) [&_svg]:shrink-0',\n  ],\n  {\n    variants: {\n      variant: {\n        default: 'bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-hover',\n        // `input`, not `border`: the outline is what identifies the control (3:1).\n        outline: 'border-input bg-background text-foreground hover:bg-accent hover:text-accent-foreground active:bg-accent active:text-accent-foreground aria-expanded:bg-accent',\n        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary-hover active:bg-secondary-hover',\n        ghost: 'text-foreground hover:bg-accent hover:text-accent-foreground active:bg-accent active:text-accent-foreground aria-expanded:bg-accent',\n        destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive-hover active:bg-destructive-hover',\n        link: 'text-link underline underline-offset-(--button-link-underline-offset) hover:decoration-(length:--border-width-focus) active:decoration-(length:--border-width-focus)',\n      },\n      size: {\n        // xs is the 24px minimum hit area (a minimum, so it grows with text size). Not for approval actions.\n        xs: 'px-(--button-padding-x) type-caption',\n        sm: 'type-label min-h-(--size-control-sm) px-(--button-padding-x) py-(--button-padding-y)',\n        default: 'type-label min-h-(--button-height) px-(--button-padding-x) py-(--button-padding-y)',\n        lg: 'type-label min-h-(--size-control-lg) px-(--button-padding-x) py-(--button-padding-y)',\n        'icon-xs': 'type-label min-w-(--button-min-height)',\n        'icon-sm': 'type-label size-(--size-control-sm)',\n        icon: 'type-label size-(--button-height)',\n        'icon-lg': 'type-label size-(--size-control-lg)',\n      },\n    },\n    defaultVariants: { variant: 'default', size: 'default' },\n  },\n);\n"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui Button (MIT). Every style value comes from a design token.\nimport * as React from 'react';\nimport type { VariantProps } from 'class-variance-authority';\nimport { LoaderCircle } from 'lucide-react';\nimport { Slot } from 'radix-ui';\nimport { cn } from '../../lib/cn';\nimport { buttonVariants } from './button-variants';\n\ntype ButtonProps = React.ComponentProps<'button'> &\n  VariantProps<typeof buttonVariants> & {\n    asChild?: boolean;\n    /** Shows a spinner, keeps focus and ignores clicks. Not applied with asChild. */\n    loading?: boolean;\n  };\n\nfunction Button({ className, variant = 'default', size = 'default', asChild = false, loading = false, onClick, onClickCapture, tabIndex, children, ...props }: ButtonProps) {\n  const Comp = asChild ? Slot.Root : 'button';\n  const busy = loading && !asChild;\n  const iconOnly = size?.startsWith('icon');\n  // A link ignores the disabled attribute, so block and announce it ourselves.\n  const disabledChild = asChild && Boolean(props.disabled);\n\n  return (\n    <Comp\n      data-slot=\"button\"\n      data-variant={variant}\n      data-size={size}\n      data-disabled={disabledChild || undefined}\n      className={cn(buttonVariants({ variant, size }), className)}\n      {...props}\n      tabIndex={disabledChild ? -1 : tabIndex}\n      aria-busy={busy || props['aria-busy']}\n      aria-disabled={busy || disabledChild || props['aria-disabled']}\n      onClickCapture={(event: React.MouseEvent<HTMLButtonElement>) => {\n        if (disabledChild) {\n          event.preventDefault();\n          event.stopPropagation();\n        } else onClickCapture?.(event);\n      }}\n      onClick={(event: React.MouseEvent<HTMLButtonElement>) => {\n        if (busy) event.preventDefault();\n        else onClick?.(event);\n      }}\n    >\n      {busy ? (\n        <>\n          <LoaderCircle data-slot=\"spinner\" aria-hidden=\"true\" className=\"animate-spin motion-reduce:animate-none\" />\n          {iconOnly ? null : children}\n        </>\n      ) : (\n        children\n      )}\n    </Comp>\n  );\n}\n\nexport { Button, buttonVariants };\n"
+    }
+  ]
+}

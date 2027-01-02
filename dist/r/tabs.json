@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "type": "registry:ui",
+  "title": "Tabs",
+  "description": "Switches between views of the same object. Based on shadcn/ui Tabs.",
+  "dependencies": [
+    "class-variance-authority@^0.7.1",
+    "radix-ui@^1.10.1"
+  ],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/tabs-variants.ts",
+      "type": "registry:ui",
+      "content": "// TabsList classes. Kept outside tabs.tsx so Server Components can call tabsListVariants().\nimport { cva } from 'class-variance-authority';\n\nexport const tabsListVariants = cva(\n  // Tabs wrap instead of scrolling, so none is hidden at narrow widths or large text.\n  'group/tabs-list flex flex-wrap items-center gap-inline-gap group-data-[orientation=vertical]/tabs:flex-col group-data-[orientation=vertical]/tabs:items-stretch',\n  {\n    variants: {\n      variant: {\n        default: 'w-fit max-w-full rounded-(--tabs-radius) bg-muted p-(--tabs-list-padding)',\n        line: 'border-border group-data-[orientation=horizontal]/tabs:w-full group-data-[orientation=horizontal]/tabs:border-b-(length:--border-width-default) group-data-[orientation=vertical]/tabs:border-r-(length:--border-width-default)',\n      },\n    },\n    defaultVariants: { variant: 'default' },\n  },\n);\n"
+    },
+    {
+      "path": "src/components/ui/tabs.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui Tabs (MIT). Radix handles arrow keys, roving focus and panel wiring.\nimport * as React from 'react';\nimport type { VariantProps } from 'class-variance-authority';\nimport { Tabs as TabsPrimitive } from 'radix-ui';\nimport { cn } from '../../lib/cn';\nimport { tabsListVariants } from './tabs-variants';\n\nfunction Tabs({ className, orientation = 'horizontal', ...props }: React.ComponentProps<typeof TabsPrimitive.Root>) {\n  return (\n    <TabsPrimitive.Root\n      data-slot=\"tabs\"\n      orientation={orientation}\n      className={cn('group/tabs flex min-w-0 gap-(--tabs-gap)', orientation === 'horizontal' ? 'flex-col' : 'flex-row flex-wrap items-start', className)}\n      {...props}\n    />\n  );\n}\n\nfunction TabsList({ className, variant = 'default', ...props }: React.ComponentProps<typeof TabsPrimitive.List> & VariantProps<typeof tabsListVariants>) {\n  return <TabsPrimitive.List data-slot=\"tabs-list\" data-variant={variant} className={cn(tabsListVariants({ variant }), className)} {...props} />;\n}\n\nfunction TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {\n  return (\n    <TabsPrimitive.Trigger\n      data-slot=\"tabs-trigger\"\n      className={cn(\n        'inline-flex min-h-(--tabs-height) max-w-full items-center justify-center gap-inline-gap px-(--tabs-padding-x) text-center type-label',\n        'text-muted-foreground transition-feedback enabled:hover:text-foreground disabled:cursor-not-allowed disabled:opacity-disabled',\n        '[&_svg]:size-(--size-icon) [&_svg]:shrink-0 data-[state=active]:text-foreground',\n        'border-(length:--border-width-default) border-transparent',\n        // default: the selected tab gets a surface and an edge, not only a colour\n        'group-data-[variant=default]/tabs-list:rounded-(--tabs-radius) group-data-[variant=default]/tabs-list:data-[state=active]:border-input group-data-[variant=default]/tabs-list:data-[state=active]:bg-background',\n        // line: a 2px rule on the side that faces the panel\n        'group-data-[variant=line]/tabs-list:group-data-[orientation=horizontal]/tabs:border-b-(length:--tabs-indicator) group-data-[variant=line]/tabs-list:group-data-[orientation=horizontal]/tabs:data-[state=active]:border-b-primary',\n        'group-data-[variant=line]/tabs-list:group-data-[orientation=vertical]/tabs:border-r-(length:--tabs-indicator) group-data-[variant=line]/tabs-list:group-data-[orientation=vertical]/tabs:data-[state=active]:border-r-primary',\n        // high contrast drops author colours, so say which tab is selected with system colours\n        'forced-colors:data-[state=inactive]:border-[Canvas] forced-colors:data-[state=active]:forced-color-adjust-none forced-colors:data-[state=active]:bg-[Highlight]! forced-colors:data-[state=active]:text-[HighlightText]! forced-colors:focus-visible:outline-[CanvasText]',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {\n  return <TabsPrimitive.Content data-slot=\"tabs-content\" className={cn('min-w-0 grow basis-0 type-body-dense group-data-[orientation=vertical]/tabs:basis-3xs', className)} {...props} />;\n}\n\nexport { Tabs, TabsContent, TabsList, TabsTrigger, tabsListVariants };\n"
+    }
+  ]
+}

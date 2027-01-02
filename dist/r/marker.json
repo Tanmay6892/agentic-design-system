@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker",
+  "type": "registry:ui",
+  "title": "Marker",
+  "description": "A note between turns: a status, a system event, a date. Based on shadcn/ui Marker.",
+  "dependencies": [
+    "class-variance-authority@^0.7.1",
+    "radix-ui@^1.10.1"
+  ],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/marker.tsx",
+      "type": "registry:ui",
+      "content": "// Adapted from shadcn/ui Marker (MIT). A note between turns: a status, a system event, a date.\nimport * as React from 'react';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { Slot } from 'radix-ui';\nimport { cn } from '../../lib/cn';\n\nconst markerVariants = cva(\n  'group/marker relative flex min-h-(--size-target-min) w-full items-center gap-(--marker-gap) text-left type-body-dense text-muted-foreground [a]:underline [a]:hover:text-foreground [button]:cursor-pointer [button]:hover:text-foreground',\n  {\n    variants: {\n      variant: {\n        default: '',\n        separator: 'before:h-(--border-width-default) before:min-w-0 before:flex-1 before:bg-border after:h-(--border-width-default) after:min-w-0 after:flex-1 after:bg-border',\n        border: 'border-b-(length:--border-width-default) border-border pb-inline-gap',\n      },\n    },\n    defaultVariants: { variant: 'default' },\n  },\n);\n\nfunction Marker({ className, variant = 'default', asChild = false, ...props }: React.ComponentProps<'div'> & VariantProps<typeof markerVariants> & { asChild?: boolean }) {\n  const Comp = asChild ? Slot.Root : 'div';\n  return <Comp data-slot=\"marker\" data-variant={variant} className={cn(markerVariants({ variant }), className)} {...props} />;\n}\n\nfunction MarkerIcon({ className, ...props }: React.ComponentProps<'span'>) {\n  return <span data-slot=\"marker-icon\" aria-hidden=\"true\" className={cn('flex size-(--marker-icon-size) shrink-0 items-center justify-center [&_svg]:size-full', className)} {...props} />;\n}\n\nfunction MarkerContent({ className, ...props }: React.ComponentProps<'span'>) {\n  return <span data-slot=\"marker-content\" className={cn('min-w-0 wrap-break-word group-data-[variant=separator]/marker:text-center', className)} {...props} />;\n}\n\nexport { Marker, MarkerContent, MarkerIcon, markerVariants };\n"
+    }
+  ]
+}

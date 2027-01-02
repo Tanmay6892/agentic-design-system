@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheet",
+  "type": "registry:ui",
+  "title": "Sheet",
+  "description": "A modal panel from an edge, for detail that keeps the page in view behind it. Based on shadcn/ui Sheet.",
+  "dependencies": [
+    "lucide-react@^1.98.0",
+    "radix-ui@^1.10.1"
+  ],
+  "registryDependencies": [
+    "@agentic/button",
+    "@agentic/cn",
+    "@agentic/escape"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/sheet.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui Sheet (MIT). A modal panel from an edge, for detail that keeps the page's context.\nimport * as React from 'react';\nimport { X } from 'lucide-react';\nimport { Dialog as Primitive } from 'radix-ui';\nimport { cn } from '../../lib/cn';\nimport { keepForList } from '../../lib/escape';\nimport { Button } from './button';\n\nfunction Sheet(props: React.ComponentProps<typeof Primitive.Root>) {\n  return <Primitive.Root {...props} />;\n}\n\nfunction SheetTrigger(props: React.ComponentProps<typeof Primitive.Trigger>) {\n  return <Primitive.Trigger data-slot=\"sheet-trigger\" {...props} />;\n}\n\nfunction SheetClose(props: React.ComponentProps<typeof Primitive.Close>) {\n  return <Primitive.Close data-slot=\"sheet-close\" {...props} />;\n}\n\nconst sides = {\n  right: 'inset-y-0 right-0 w-[min(var(--sheet-width),calc(100%-var(--spacing-surface-padding)))] border-l-(length:--border-width-default)',\n  left: 'inset-y-0 left-0 w-[min(var(--sheet-width),calc(100%-var(--spacing-surface-padding)))] border-r-(length:--border-width-default)',\n  top: 'inset-x-0 top-0 max-h-[calc(100dvh-var(--size-control-lg))] border-b-(length:--border-width-default)',\n  bottom: 'inset-x-0 bottom-0 max-h-[calc(100dvh-var(--size-control-lg))] border-t-(length:--border-width-default)',\n};\n\nfunction SheetContent({ className, children, side = 'right', showCloseButton = true, ...props }: React.ComponentProps<typeof Primitive.Content> & { side?: keyof typeof sides; showCloseButton?: boolean }) {\n  return (\n    <Primitive.Portal>\n      <Primitive.Overlay data-slot=\"sheet-overlay\" className=\"fixed inset-0 z-overlay bg-overlay opacity-(--sheet-scrim-opacity) transition-enter starting:opacity-0\" />\n      <Primitive.Content\n        data-slot=\"sheet-content\"\n        data-side={side}\n        className={cn(\n          'group/sheet fixed z-modal flex flex-col gap-(--sheet-gap) overflow-y-auto p-(--sheet-padding)',\n          'border-border bg-popover text-popover-foreground shadow-lg transition-enter starting:opacity-0',\n          sides[side],\n          className,\n        )}\n        {...props}\n        onEscapeKeyDown={keepForList(props.onEscapeKeyDown)}\n      >\n        {children}\n        {showCloseButton && (\n          <Primitive.Close data-slot=\"sheet-close-x\" asChild>\n            <Button variant=\"ghost\" size=\"icon-sm\" className=\"absolute top-(--sheet-gap) right-(--sheet-gap)\" aria-label=\"Close\">\n              <X aria-hidden=\"true\" />\n            </Button>\n          </Primitive.Close>\n        )}\n      </Primitive.Content>\n    </Primitive.Portal>\n  );\n}\n\nfunction SheetHeader({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div data-slot=\"sheet-header\" className={cn('flex flex-col gap-inline-gap group-has-data-[slot=sheet-close-x]/sheet:pr-(--size-control-sm)', className)} {...props} />;\n}\n\nfunction SheetFooter({ className, ...props }: React.ComponentProps<'div'>) {\n  return <div data-slot=\"sheet-footer\" className={cn('mt-auto flex flex-col-reverse gap-inline-gap sm:flex-row sm:flex-wrap sm:justify-end', className)} {...props} />;\n}\n\nfunction SheetTitle({ className, ...props }: React.ComponentProps<typeof Primitive.Title>) {\n  return <Primitive.Title data-slot=\"sheet-title\" className={cn('type-surface-title wrap-break-word', className)} {...props} />;\n}\n\nfunction SheetDescription({ className, ...props }: React.ComponentProps<typeof Primitive.Description>) {\n  return <Primitive.Description data-slot=\"sheet-description\" className={cn('type-body-dense text-muted-foreground wrap-break-word', className)} {...props} />;\n}\n\nexport { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger };\n"
+    }
+  ]
+}

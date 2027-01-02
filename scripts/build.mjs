@@ -133,3 +133,4 @@ const roles=['approval-gate','run-status'].map(k=>`- **${k}**: ${t.component[k].
 fs.writeFileSync(out+'/README.md',fs.readFileSync('docs/brand.md','utf8')+`\n## Motion\n| Token | Duration | Easing | Guidance |\n| --- | --- | --- | --- |\n${motion}\n\n## Component colour roles\n${roles}\n`);
 fs.copyFileSync('docs/cover.html',out+'/components/Cover/preview.html');
 console.log(`${all.length} tokens, ${missing.length} without description, ${all.filter(x=>isRef(x.node.$value)).length} direct aliases`);
+await import('./registry.mjs');

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "type": "registry:ui",
+  "title": "Field",
+  "dependencies": [],
+  "registryDependencies": [
+    "@agentic/cn",
+    "@agentic/label"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/field.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// A subset of shadcn/ui Field (MIT): field, label, description and error.\nimport * as React from 'react';\nimport { cn } from '../../lib/cn';\nimport { Label } from './label';\n\nfunction Field({ className, orientation = 'vertical', ...props }: React.ComponentProps<'div'> & { orientation?: 'vertical' | 'horizontal' }) {\n  return (\n    <div\n      role=\"group\"\n      data-slot=\"field\"\n      data-orientation={orientation}\n      className={cn(\n        'group/field flex w-full gap-inline-gap',\n        orientation === 'vertical' ? 'flex-col' : 'flex-row items-center',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\n/** `required` only shows the text. Set `required` on the control too. */\nfunction FieldLabel({ className, required, children, ...props }: React.ComponentProps<typeof Label> & { required?: boolean }) {\n  return (\n    <Label data-slot=\"field-label\" className={cn('w-fit', className)} {...props}>\n      {children}\n      {required && <span aria-hidden=\"true\" className=\"text-muted-foreground\">(required)</span>}\n    </Label>\n  );\n}\n\n/** Give it an id and point the control's aria-describedby at it. */\nfunction FieldDescription({ className, ...props }: React.ComponentProps<'p'>) {\n  return <p data-slot=\"field-description\" className={cn('type-body-dense text-muted-foreground', className)} {...props} />;\n}\n\n/** Announced when it appears. Give it an id and point the control's aria-describedby at it. */\nfunction FieldError({ className, children, ...props }: React.ComponentProps<'div'>) {\n  if (!children) return null;\n  return (\n    <div role=\"alert\" data-slot=\"field-error\" className={cn('type-body-dense text-destructive', className)} {...props}>\n      {children}\n    </div>\n  );\n}\n\nexport { Field, FieldDescription, FieldError, FieldLabel };\n"
+    }
+  ]
+}

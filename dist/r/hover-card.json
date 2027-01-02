@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hover-card",
+  "type": "registry:ui",
+  "title": "HoverCard",
+  "description": "A preview for mouse users. Based on shadcn/ui HoverCard.",
+  "dependencies": [
+    "radix-ui@^1.10.1"
+  ],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/hover-card.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui HoverCard (MIT). A preview for mouse users. Everything in it must also be reachable by following the trigger.\nimport * as React from 'react';\nimport { HoverCard as Primitive } from 'radix-ui';\nimport { cn } from '../../lib/cn';\n\nfunction HoverCard(props: React.ComponentProps<typeof Primitive.Root>) {\n  return <Primitive.Root {...props} />;\n}\n\nfunction HoverCardTrigger(props: React.ComponentProps<typeof Primitive.Trigger>) {\n  return <Primitive.Trigger data-slot=\"hover-card-trigger\" {...props} />;\n}\n\nfunction HoverCardContent({ className, align = 'center', sideOffset = 4, ...props }: React.ComponentProps<typeof Primitive.Content>) {\n  return (\n    <Primitive.Portal>\n      <Primitive.Content\n        data-slot=\"hover-card-content\"\n        align={align}\n        sideOffset={sideOffset}\n        collisionPadding={8}\n        className={cn(\n          'z-modal w-[min(var(--hover-card-width),var(--radix-hover-card-content-available-width))] p-(--hover-card-padding) type-body-dense wrap-break-word',\n          'rounded-(--hover-card-radius) border-(length:--border-width-default) border-border bg-popover text-popover-foreground shadow-md transition-enter starting:opacity-0',\n          className,\n        )}\n        {...props}\n      />\n    </Primitive.Portal>\n  );\n}\n\nexport { HoverCard, HoverCardContent, HoverCardTrigger };\n"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "type": "registry:ui",
+  "title": "ScrollArea",
+  "description": "A bounded region with styled scrollbars. Based on shadcn/ui ScrollArea.",
+  "dependencies": [
+    "radix-ui@^1.10.1"
+  ],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/scroll-area.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui ScrollArea (MIT). A bounded region with styled scrollbars. Give it a size and a label.\nimport * as React from 'react';\nimport { ScrollArea as Primitive } from 'radix-ui';\nimport { cn } from '../../lib/cn';\n\nfunction ScrollBar({ className, orientation = 'vertical', ...props }: React.ComponentProps<typeof Primitive.ScrollAreaScrollbar>) {\n  return (\n    <Primitive.ScrollAreaScrollbar\n      data-slot=\"scroll-area-scrollbar\"\n      orientation={orientation}\n      className={cn('flex touch-none select-none p-px', orientation === 'vertical' ? 'w-(--scroll-area-bar-size)' : 'h-(--scroll-area-bar-size) flex-col', className)}\n      {...props}\n    >\n      <Primitive.ScrollAreaThumb data-slot=\"scroll-area-thumb\" className=\"relative flex-1 rounded-full bg-input forced-colors:bg-[CanvasText]\" />\n    </Primitive.ScrollAreaScrollbar>\n  );\n}\n\nfunction ScrollArea({ className, children, label, orientation = 'vertical', type = 'auto', ...props }: React.ComponentProps<typeof Primitive.Root> & { label: string; orientation?: 'vertical' | 'horizontal' | 'both' }) {\n  return (\n    <Primitive.Root data-slot=\"scroll-area\" type={type} className={cn('relative overflow-hidden', className)} {...props}>\n      {/* focusable so keyboard users can scroll it */}\n      <Primitive.Viewport\n        data-slot=\"scroll-area-viewport\"\n        tabIndex={0}\n        role=\"region\"\n        aria-label={label}\n        className={cn('size-full max-h-[inherit] rounded-[inherit] focus-visible:-outline-offset-2!', orientation === 'vertical' && '[&>div]:block!')}\n      >\n        {children}\n      </Primitive.Viewport>\n      {orientation !== 'horizontal' && <ScrollBar />}\n      {orientation !== 'vertical' && <ScrollBar orientation=\"horizontal\" />}\n      <Primitive.Corner />\n    </Primitive.Root>\n  );\n}\n\nexport { ScrollArea, ScrollBar };\n"
+    }
+  ]
+}

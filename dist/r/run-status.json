@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "run-status",
+  "type": "registry:ui",
+  "title": "RunStatus",
+  "description": "Shows the state of one agent run and offers Stop while it can still be stopped.",
+  "dependencies": [
+    "lucide-react@^1.98.0"
+  ],
+  "registryDependencies": [
+    "@agentic/badge",
+    "@agentic/button",
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/run-status.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// The state of one agent run. Colour is never the only signal: icon and label are always there.\nimport * as React from 'react';\nimport { Check, Clock, LoaderCircle, Square, TriangleAlert, X } from 'lucide-react';\nimport { cn } from '../../lib/cn';\nimport { Badge } from './badge';\nimport { Button } from './button';\n\nconst states = {\n  queued: { label: 'Queued', Icon: Clock, variant: 'outline', stoppable: true, tone: 'text-muted-foreground' },\n  running: { label: 'Running', Icon: LoaderCircle, variant: 'agent', stoppable: true, tone: '' },\n  waiting: { label: 'Waiting on you', Icon: TriangleAlert, variant: 'warning', stoppable: true, tone: '' },\n  done: { label: 'Done', Icon: Check, variant: 'success', stoppable: false, tone: '' },\n  failed: { label: 'Failed', Icon: X, variant: 'destructive', stoppable: false, tone: '' },\n  stopped: { label: 'Stopped', Icon: Square, variant: 'outline', stoppable: false, tone: '' },\n} as const;\n\ntype RunState = keyof typeof states;\n\ntype RunStatusProps = React.ComponentProps<'div'> & {\n  status: RunState;\n  /** Replaces the default wording. */\n  label?: string;\n  /** What the run is doing or why it ended. */\n  detail?: React.ReactNode;\n  /** Shows Stop while queued, running or waiting. */\n  onStop?: () => void;\n};\n\nfunction RunStatus({ className, status, label, detail, onStop, ...props }: RunStatusProps) {\n  const { label: fallback, Icon, variant, stoppable, tone } = states[status];\n  const region = React.useRef<HTMLDivElement>(null);\n  return (\n    <div data-slot=\"run-status\" data-status={status} className={cn('flex flex-wrap items-center gap-stack-gap', className)} {...props}>\n      <div ref={region} role=\"status\" tabIndex={-1} className=\"flex min-w-0 flex-wrap items-center gap-(--run-status-gap)\">\n        <Badge variant={variant} className={cn('gap-(--run-status-gap) rounded-(--run-status-radius) [&>svg]:size-(--run-status-icon-size)', tone)}>\n          <Icon aria-hidden=\"true\" className={status === 'running' ? 'animate-spin motion-reduce:animate-none' : undefined} />\n          {label ?? fallback}\n        </Badge>\n        {detail && <span className=\"type-body-dense text-muted-foreground wrap-break-word\">{detail}</span>}\n      </div>\n      {onStop && stoppable && (\n        <Button\n          variant=\"outline\"\n          size=\"sm\"\n          onClick={() => {\n            // Stop disappears once the run ends, so move focus to the status first.\n            region.current?.focus();\n            onStop();\n          }}\n        >\n          Stop\n        </Button>\n      )}\n    </div>\n  );\n}\n\nexport { RunStatus };\nexport type { RunState };\n"
+    }
+  ]
+}

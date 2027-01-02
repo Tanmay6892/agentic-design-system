@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sonner",
+  "type": "registry:ui",
+  "title": "Sonner",
+  "description": "Short messages about something that already happened. Wraps Sonner, as shadcn/ui does.",
+  "dependencies": [
+    "lucide-react@^1.98.0",
+    "sonner@^2.0.8"
+  ],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/sonner.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui Sonner (MIT). Short, passing results. Anything that needs an answer is not a toast.\nimport * as React from 'react';\nimport { CircleCheck, Info, LoaderCircle, OctagonX, TriangleAlert, X } from 'lucide-react';\nimport { Toaster as Primitive, toast, type ToasterProps } from 'sonner';\nimport { cn } from '../../lib/cn';\n\n// Colours come from tokens, so .dark applies without a theme prop.\nfunction Toaster({ toastOptions, style, ...props }: ToasterProps) {\n  const own = toastOptions?.classNames;\n  return (\n    <Primitive\n      closeButton\n      icons={{\n        success: <CircleCheck aria-hidden=\"true\" className=\"size-(--size-icon) text-success\" />,\n        info: <Info aria-hidden=\"true\" className=\"size-(--size-icon) text-info\" />,\n        warning: <TriangleAlert aria-hidden=\"true\" className=\"size-(--size-icon) text-warning\" />,\n        error: <OctagonX aria-hidden=\"true\" className=\"size-(--size-icon) text-destructive\" />,\n        loading: <LoaderCircle aria-hidden=\"true\" className=\"size-(--size-icon) motion-safe:animate-spin\" />,\n        close: <X aria-hidden=\"true\" className=\"size-(--size-icon)\" />,\n      }}\n      style={\n        {\n          '--normal-bg': 'var(--popover)',\n          '--normal-text': 'var(--popover-foreground)',\n          '--normal-border': 'var(--border)',\n          '--border-radius': 'var(--toast-radius)',\n          '--width': 'var(--toast-width)',\n          fontFamily: 'inherit',\n          ...style,\n        } as React.CSSProperties\n      }\n      toastOptions={{\n        ...toastOptions,\n        classNames: {\n          ...own,\n          toast: cn('type-body-dense! flex-wrap! focus-visible:outline-(length:--border-width-focus)! focus-visible:outline-ring! focus-visible:outline-solid!', own?.toast),\n          // at large text the action moves under the message instead of squeezing it\n          icon: cn('size-(--size-icon)!', own?.icon),\n          content: cn('min-w-[min(12ch,100%)]!', own?.content),\n          description: cn('text-muted-foreground!', own?.description),\n          actionButton: cn('h-auto! min-h-(--size-target-min)! type-caption! bg-primary! text-primary-foreground! focus-visible:outline-(length:--border-width-focus)! focus-visible:outline-ring! focus-visible:outline-solid!', own?.actionButton),\n          cancelButton: cn('h-auto! min-h-(--size-target-min)! type-caption! bg-secondary! text-secondary-foreground! focus-visible:outline-(length:--border-width-focus)! focus-visible:outline-ring! focus-visible:outline-solid!', own?.cancelButton),\n          closeButton: cn('size-(--size-target-min)! border-border! bg-popover! text-popover-foreground! focus-visible:outline-(length:--border-width-focus)! focus-visible:outline-ring! focus-visible:outline-solid!', own?.closeButton),\n        },\n      }}\n      {...props}\n    />\n  );\n}\n\nexport { Toaster, toast };\n"
+    }
+  ]
+}

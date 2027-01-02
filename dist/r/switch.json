@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "type": "registry:ui",
+  "title": "Switch",
+  "description": "Turns one setting on or off, effective at once.",
+  "dependencies": [
+    "lucide-react@^1.98.0",
+    "radix-ui@^1.10.1"
+  ],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/switch.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui Switch (MIT). For settings that apply at once.\nimport * as React from 'react';\nimport { LoaderCircle } from 'lucide-react';\nimport { Switch as SwitchPrimitive } from 'radix-ui';\nimport { cn } from '../../lib/cn';\n\ntype SwitchProps = React.ComponentProps<typeof SwitchPrimitive.Root> & {\n  /** The change is being saved: keeps focus, shows a spinner and ignores further toggles. */\n  loading?: boolean;\n};\n\nfunction Switch({ className, loading = false, onClick, ...props }: SwitchProps) {\n  return (\n    <SwitchPrimitive.Root\n      data-slot=\"switch\"\n      className={cn(\n        'group/switch peer relative inline-flex shrink-0 items-center w-(--switch-width) h-(--switch-height)',\n        'rounded-(--switch-radius) border-(length:--border-width-focus) border-transparent bg-input transition-feedback',\n        'after:absolute after:inset-[calc(-1*(var(--switch-hit-padding)+var(--border-width-default)))]',\n        'enabled:hover:bg-muted-foreground data-[state=checked]:bg-primary enabled:data-[state=checked]:hover:bg-primary-hover',\n        'forced-colors:data-[state=checked]:forced-color-adjust-none forced-colors:data-[state=checked]:bg-[Highlight] forced-colors:focus-visible:outline-[CanvasText]',\n        'disabled:cursor-not-allowed disabled:opacity-disabled aria-busy:cursor-progress',\n        className,\n      )}\n      {...props}\n      aria-busy={loading || undefined}\n      aria-disabled={loading || undefined}\n      onClick={(event) => {\n        // preventDefault stops Radix from toggling\n        if (loading) event.preventDefault();\n        else onClick?.(event);\n      }}\n    >\n      <SwitchPrimitive.Thumb\n        data-slot=\"switch-thumb\"\n        className=\"grid place-content-center size-(--switch-thumb) rounded-(--switch-radius) bg-background text-foreground transition-feedback data-[state=checked]:translate-x-[calc(var(--switch-width)-var(--switch-height))] data-[state=checked]:bg-primary-foreground data-[state=checked]:text-primary forced-colors:forced-color-adjust-none forced-colors:bg-[CanvasText] forced-colors:text-[Canvas] forced-colors:data-[state=checked]:bg-[HighlightText] forced-colors:data-[state=checked]:text-[Highlight]\"\n      >\n        {loading && <LoaderCircle aria-hidden=\"true\" className=\"size-(--switch-thumb) animate-spin motion-reduce:animate-none\" />}\n      </SwitchPrimitive.Thumb>\n    </SwitchPrimitive.Root>\n  );\n}\n\nexport { Switch };\n"
+    }
+  ]
+}

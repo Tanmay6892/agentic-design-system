@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle",
+  "type": "registry:ui",
+  "title": "Toggle",
+  "description": "A button that stays pressed. Based on shadcn/ui Toggle.",
+  "dependencies": [
+    "class-variance-authority@^0.7.1",
+    "radix-ui@^1.10.1"
+  ],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/toggle-variants.ts",
+      "type": "registry:ui",
+      "content": "// Toggle classes, shared by Toggle and ToggleGroup.\nimport { cva } from 'class-variance-authority';\n\nexport const toggleVariants = cva(\n  [\n    'inline-flex max-w-full items-center justify-center gap-inline-gap px-(--toggle-padding-x) text-center type-label select-none',\n    'rounded-(--toggle-radius) border-(length:--border-width-default) transition-feedback',\n    'data-[state=off]:hover:bg-accent data-[state=off]:hover:text-accent-foreground',\n    // a full fill, so on and off differ by more than a tint\n    'data-[state=on]:bg-primary data-[state=on]:text-primary-foreground',\n    'forced-colors:data-[state=on]:forced-color-adjust-none forced-colors:data-[state=on]:bg-[Highlight] forced-colors:data-[state=on]:text-[HighlightText]',\n    'disabled:pointer-events-none disabled:opacity-disabled aria-invalid:border-destructive',\n    '[&_svg]:pointer-events-none [&_svg]:size-(--size-icon) [&_svg]:shrink-0',\n  ],\n  {\n    variants: {\n      variant: { default: 'border-transparent', outline: 'border-input' },\n      size: {\n        default: 'min-h-(--toggle-height) min-w-(--toggle-height)',\n        sm: 'min-h-(--toggle-height-sm) min-w-(--toggle-height-sm)',\n        lg: 'min-h-(--toggle-height-lg) min-w-(--toggle-height-lg)',\n      },\n    },\n    defaultVariants: { variant: 'default', size: 'default' },\n  },\n);\n"
+    },
+    {
+      "path": "src/components/ui/toggle.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\n\n// Adapted from shadcn/ui Toggle (MIT). A button that stays pressed. Keep its label the same in both states.\nimport * as React from 'react';\nimport type { VariantProps } from 'class-variance-authority';\nimport { Toggle as Primitive } from 'radix-ui';\nimport { cn } from '../../lib/cn';\nimport { toggleVariants } from './toggle-variants';\n\nfunction Toggle({ className, variant = 'default', size = 'default', ...props }: React.ComponentProps<typeof Primitive.Root> & VariantProps<typeof toggleVariants>) {\n  return <Primitive.Root data-slot=\"toggle\" className={cn(toggleVariants({ variant, size }), className)} {...props} />;\n}\n\nexport { Toggle, toggleVariants };\n"
+    }
+  ]
+}

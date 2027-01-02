@@ -11,6 +11,10 @@
     "build-storybook": "npm run tokens && storybook build",
     "typecheck": "tsc"
   },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
   "devDependencies": {
     "@fontsource/geist": "^6.0.2",
     "@fontsource/geist-mono": "^6.0.2",

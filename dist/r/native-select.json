@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "native-select",
+  "type": "registry:ui",
+  "title": "NativeSelect",
+  "description": "The browser picker, styled like Input. Based on shadcn/ui NativeSelect.",
+  "dependencies": [
+    "lucide-react@^1.98.0"
+  ],
+  "registryDependencies": [
+    "@agentic/cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/native-select.tsx",
+      "type": "registry:ui",
+      "content": "// Adapted from shadcn/ui NativeSelect (MIT). The browser's own picker: best on phones and for long lists.\nimport * as React from 'react';\nimport { ChevronDown } from 'lucide-react';\nimport { cn } from '../../lib/cn';\n\nconst sizes = { sm: 'h-(--size-control-sm)', default: 'h-(--native-select-height)', lg: 'h-(--size-control-lg)' };\n\n// `size` replaces the native list-box attribute.\nfunction NativeSelect({ className, size = 'default', ...props }: Omit<React.ComponentProps<'select'>, 'size'> & { size?: keyof typeof sizes }) {\n  return (\n    <span data-slot=\"native-select-wrapper\" className={cn('relative inline-block w-fit max-w-full has-[select:disabled]:opacity-disabled', className)}>\n      <select\n        data-slot=\"native-select\"\n        data-size={size}\n        className={cn(\n          'w-full min-w-0 appearance-none py-0 pl-(--native-select-padding-x) pr-[calc(var(--size-icon)+2*var(--native-select-padding-x))]',\n          'rounded-(--native-select-radius) border-(length:--border-width-default) border-input bg-background text-foreground type-body md:type-body-dense transition-feedback',\n          'enabled:hover:border-muted-foreground disabled:cursor-not-allowed aria-invalid:border-destructive aria-invalid:enabled:hover:border-destructive',\n          sizes[size],\n        )}\n        {...props}\n      />\n      <ChevronDown aria-hidden=\"true\" className=\"pointer-events-none absolute top-1/2 right-(--native-select-padding-x) size-(--size-icon) -translate-y-1/2 text-muted-foreground\" />\n    </span>\n  );\n}\n\nfunction NativeSelectOption(props: React.ComponentProps<'option'>) {\n  return <option data-slot=\"native-select-option\" {...props} />;\n}\n\nfunction NativeSelectOptGroup(props: React.ComponentProps<'optgroup'>) {\n  return <optgroup data-slot=\"native-select-optgroup\" {...props} />;\n}\n\nexport { NativeSelect, NativeSelectOptGroup, NativeSelectOption };\n"
+    }
+  ]
+}
