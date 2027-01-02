@@ -7,7 +7,7 @@ const alertVariants = cva(
   [
     'grid w-full grid-cols-[minmax(0,1fr)] gap-y-inline-gap p-(--alert-padding)',
     'rounded-(--alert-radius) border-(length:--border-width-default) bg-card text-card-foreground',
-    'has-[>svg]:grid-cols-[auto_minmax(0,1fr)] has-[>svg]:gap-x-(--alert-gap) *:[svg]:row-span-3 *:[svg]:size-(--alert-icon-size)',
+    'has-[>svg]:grid-cols-[auto_minmax(0,1fr)] has-[>svg]:gap-x-(--alert-gap) has-[>svg]:*:not-[svg]:col-start-2 *:[svg]:col-start-1 *:[svg]:row-start-1 *:[svg]:size-(--alert-icon-size)',
   ],
   {
     variants: {
@@ -50,7 +50,7 @@ function AlertDescription({ className, ...props }: React.ComponentProps<'div'>) 
 }
 
 function AlertAction({ className, ...props }: React.ComponentProps<'div'>) {
-  return <div data-slot="alert-action" className={cn('flex flex-wrap gap-inline-gap col-start-1 in-[[data-slot=alert]:has(>svg)]:col-start-2', className)} {...props} />;
+  return <div data-slot="alert-action" className={cn('flex flex-wrap gap-inline-gap', className)} {...props} />;
 }
 
 export { Alert, AlertAction, AlertDescription, AlertTitle };

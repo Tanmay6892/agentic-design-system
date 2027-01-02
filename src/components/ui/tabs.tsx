@@ -36,6 +36,8 @@ function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPr
         // line: a 2px rule on the side that faces the panel
         'group-data-[variant=line]/tabs-list:group-data-[orientation=horizontal]/tabs:border-b-(length:--tabs-indicator) group-data-[variant=line]/tabs-list:group-data-[orientation=horizontal]/tabs:data-[state=active]:border-b-primary',
         'group-data-[variant=line]/tabs-list:group-data-[orientation=vertical]/tabs:border-r-(length:--tabs-indicator) group-data-[variant=line]/tabs-list:group-data-[orientation=vertical]/tabs:data-[state=active]:border-r-primary',
+        // high contrast drops author colours, so say which tab is selected with system colours
+        'forced-colors:data-[state=inactive]:border-[Canvas] forced-colors:data-[state=active]:forced-color-adjust-none forced-colors:data-[state=active]:bg-[Highlight]! forced-colors:data-[state=active]:text-[HighlightText]! forced-colors:focus-visible:outline-[CanvasText]',
         className,
       )}
       {...props}
@@ -44,7 +46,7 @@ function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPr
 }
 
 function TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {
-  return <TabsPrimitive.Content data-slot="tabs-content" className={cn('min-w-0 flex-1 type-body-dense', className)} {...props} />;
+  return <TabsPrimitive.Content data-slot="tabs-content" className={cn('min-w-0 grow basis-0 type-body-dense group-data-[orientation=vertical]/tabs:basis-3xs', className)} {...props} />;
 }
 
 export { Tabs, TabsContent, TabsList, TabsTrigger, tabsListVariants };

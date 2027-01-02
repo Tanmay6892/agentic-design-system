@@ -11,10 +11,10 @@ How much of a task is done. Based on shadcn/ui Progress.
 - Use `RunStatus` for the state of a run; progress does not say it failed or stopped.
 
 ## Accessibility
-Name it with `aria-label` or `aria-labelledby`.
+Name it with `aria-label` or `aria-labelledby`. It announces "120 of 240" (a percentage when `max` is 100); pass `getValueLabel` to change the wording or language.
 
 ## Differs from shadcn
-The fill respects `max`, and an unknown amount shows a pulsing segment.
+The fill respects `max`, out-of-range values are clamped, and an unknown amount shows a pulsing segment.
 
 ## Tokens
 `--progress-height`, `--progress-radius`.

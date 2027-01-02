@@ -29,7 +29,7 @@ function TraceLine({ className, status, ...props }: React.ComponentProps<'span'>
       data-slot="trace-line"
       data-status={status}
       className={cn(
-        'flex w-fit max-w-full min-w-0 min-h-(--trace-row-height) items-center gap-(--trace-gap) type-body-dense text-muted-foreground transition-feedback',
+        'flex w-fit max-w-full min-w-0 min-h-(--trace-row-height) flex-wrap items-center gap-(--trace-gap) type-body-dense text-muted-foreground transition-feedback',
         'in-[a,button]:cursor-pointer in-[a:hover,button:hover]:text-foreground',
         'data-[status=error]:text-destructive data-[status=error]:in-[a:hover,button:hover]:text-destructive',
         'data-[status=running]:text-foreground data-[status=running]:*:data-[slot=trace-icon]:text-agent',
@@ -46,7 +46,7 @@ function TraceIcon({ className, ...props }: React.ComponentProps<'span'>) {
 
 // Wraps rather than truncates, so nothing is cut off at narrow widths or large text.
 function TraceTitle({ className, ...props }: React.ComponentProps<'span'>) {
-  return <span data-slot="trace-title" className={cn('min-w-0 wrap-break-word', className)} {...props} />;
+  return <span data-slot="trace-title" className={cn('max-w-max min-w-0 grow basis-16 wrap-break-word', className)} {...props} />;
 }
 
 function TraceDescription({ className, ...props }: React.ComponentProps<'span'>) {
