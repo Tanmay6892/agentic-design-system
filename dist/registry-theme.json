@@ -320,7 +320,28 @@
         "--switch-width": "var(--size-switch-width)",
         "--switch-height": "var(--size-switch-height)",
         "--switch-thumb": "var(--size-icon)",
-        "--switch-hit-padding": "var(--space-1)"
+        "--switch-hit-padding": "var(--space-1)",
+        "--alert-radius": "var(--radius-surface)",
+        "--alert-padding": "var(--space-surface-padding)",
+        "--alert-gap": "var(--space-inline-gap)",
+        "--alert-icon-size": "var(--size-icon)",
+        "--radio-size": "var(--size-icon)",
+        "--radio-hit-padding": "var(--space-1)",
+        "--radio-dot-size": "var(--space-2)",
+        "--radio-gap": "var(--space-stack-gap)",
+        "--tabs-radius": "var(--radius-control)",
+        "--tabs-height": "var(--size-control-md)",
+        "--tabs-padding-x": "var(--space-control-x)",
+        "--tabs-list-padding": "var(--space-1)",
+        "--tabs-gap": "var(--space-stack-gap)",
+        "--tabs-indicator": "var(--border-width-focus)",
+        "--progress-height": "var(--space-1)",
+        "--progress-radius": "var(--radius-step-full)",
+        "--trace-radius": "var(--radius-control)",
+        "--trace-gap": "var(--space-inline-gap)",
+        "--trace-row-height": "var(--size-control-sm)",
+        "--trace-icon-size": "var(--size-icon)",
+        "--trace-indent": "var(--space-4)"
       },
       "[data-shape=\"sharp\"]": {
         "--radius-step-sm": "0px",
@@ -350,7 +371,11 @@
         "--dialog-radius": "0px",
         "--textarea-radius": "0px",
         "--select-radius": "0px",
-        "--switch-radius": "0px"
+        "--switch-radius": "0px",
+        "--alert-radius": "0px",
+        "--tabs-radius": "0px",
+        "--progress-radius": "0px",
+        "--trace-radius": "0px"
       },
       ":focus-visible": {
         "outline": "var(--border-width-focus) solid var(--ring)",
