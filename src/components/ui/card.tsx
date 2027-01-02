@@ -1,18 +1,33 @@
 // Adapted from shadcn/ui Card (MIT). Every style value comes from a design token.
 import * as React from 'react';
+import { Slot } from 'radix-ui';
 import { cn } from '../../lib/cn';
 
 type Div = React.ComponentProps<'div'>;
 
-function Card({ className, size = 'default', ...props }: Div & { size?: 'default' | 'sm' }) {
+type CardProps = Div & {
+  size?: 'default' | 'sm';
+  /** Hover and pressed styles. Use with asChild on a link or button, with no other controls inside. */
+  interactive?: boolean;
+  /** Visual only. Also set aria-pressed or aria-current on the element. */
+  selected?: boolean;
+  asChild?: boolean;
+};
+
+function Card({ className, size = 'default', interactive = false, selected = false, asChild = false, ...props }: CardProps) {
+  const Comp = asChild ? Slot.Root : 'div';
   return (
-    <div
+    <Comp
       data-slot="card"
       data-size={size}
+      data-selected={selected || undefined}
       className={cn(
         'group/card flex flex-col gap-(--card-gap) py-(--card-inset) [--card-inset:var(--card-padding)] data-[size=sm]:[--card-inset:var(--card-padding-sm)]',
         'rounded-(--card-radius) border-(length:--border-width-default) border-border bg-card text-card-foreground',
         'has-data-[slot=card-footer]:pb-0',
+        interactive && 'w-full text-left cursor-pointer transition-feedback hover:border-input hover:bg-accent active:bg-accent',
+        // 2px edge, so selection does not rely on the colour of a hairline
+        selected && 'border-primary ring-1 ring-primary hover:border-primary',
         className,
       )}
       {...props}

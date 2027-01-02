@@ -24,3 +24,7 @@ export const AsLink = () => (
     {['default', 'secondary', 'outline', 'destructive'].map((v) => <Badge key={v} variant={v} asChild><a href={`#${v}`}>{v} link</a></Badge>)}
   </div>
 );
+
+export const LongText = () => (
+  <div style={{ maxWidth: '12rem' }}><Badge variant="warning">Waiting for approval from the finance team lead</Badge></div>
+);
