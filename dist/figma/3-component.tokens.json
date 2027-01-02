@@ -1612,5 +1612,470 @@
         }
       }
     }
+  },
+  "popover": {
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Use: popover surface. Don't: override per screen.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "radius/overlay"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Use: inset. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "space/stack-gap"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Use: between header and body. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "space/inline-gap"
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Use: default width. Don't: put long forms in a popover.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/narrow"
+        }
+      }
+    }
+  },
+  "dropdown-menu": {
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Use: menu surface and items. Don't: mix shapes inside one menu.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "radius/control"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Use: inset around items. Don't: remove, the focus ring needs the room.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "space/1"
+        }
+      }
+    },
+    "min-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 160,
+        "unit": "px"
+      },
+      "$description": "Use: narrowest menu. Don't: go narrower.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/chip-min"
+        }
+      }
+    },
+    "item-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Use: minimum item height. Don't: go below the target size.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/control-sm"
+        }
+      }
+    },
+    "item-padding-x": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Use: item side padding. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "space/control-y"
+        }
+      }
+    }
+  },
+  "sheet": {
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 512,
+        "unit": "px"
+      },
+      "$description": "Use: side panel width. Don't: widen to hold a whole page.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/measure"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Use: inset. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "space/surface-padding"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Use: between sections. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "space/stack-gap"
+        }
+      }
+    },
+    "scrim-opacity": {
+      "$type": "number",
+      "$value": 0.6,
+      "$description": "Use: the dimming layer. Don't: let the page look active.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "opacity/scrim"
+        }
+      }
+    }
+  },
+  "command": {
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Use: command surface. Don't: override per screen.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "radius/overlay"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Use: inset around list and input. Don't: remove, the focus ring needs the room.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "space/1"
+        }
+      }
+    },
+    "item-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "Use: minimum result height. Don't: go below the target size.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/control-md"
+        }
+      }
+    },
+    "list-max-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Use: tallest result list before scrolling. Don't: grow to fill the screen.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/listbox-max"
+        }
+      }
+    }
+  },
+  "toast": {
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "Use: toast surface. Don't: override per toast.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "radius/surface"
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Use: toast width. Don't: use toasts for long text.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/narrow"
+        }
+      }
+    }
+  },
+  "table": {
+    "cell-padding-x": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Use: cell side padding. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "space/3"
+        }
+      }
+    },
+    "cell-padding-y": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Use: cell top and bottom padding. Don't: squeeze rows below readable.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "space/2"
+        }
+      }
+    },
+    "head-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Use: header row height. Don't: shrink below body rows.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/control-lg"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Use: focus shape of the scroll area. Don't: frame the table with it.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "radius/control"
+        }
+      }
+    }
+  },
+  "skeleton": {
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Use: placeholder corners. Don't: mismatch the content it stands for.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "radius/control"
+        }
+      }
+    }
+  },
+  "spinner": {
+    "size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Use: default spinner. Don't: scale it up as decoration.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/icon"
+        }
+      }
+    }
+  },
+  "avatar": {
+    "size-sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Use: dense lists and stacks. Don't: use for the only identifier.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/avatar-sm"
+        }
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Use: default avatar. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/control-sm"
+        }
+      }
+    },
+    "size-lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Use: profile headers. Don't: use in rows.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "size/control-lg"
+        }
+      }
+    },
+    "badge-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Use: status dot. Don't: show status by colour alone.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "space/3"
+        }
+      }
+    }
+  },
+  "accordion": {
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Use: focus shape of the trigger. Don't: box every item.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "radius/control"
+        }
+      }
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Use: trigger and content spacing. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Primitives",
+          "targetVariableName": "space/3"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Use: between title and chevron. Don't: hardcode.",
+      "$extensions": {
+        "com.figma.aliasData": {
+          "targetVariableSetName": "Semantic",
+          "targetVariableName": "space/stack-gap"
+        }
+      }
+    }
   }
 }

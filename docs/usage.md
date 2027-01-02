@@ -32,6 +32,16 @@ Foundations for products where people supervise AI agents.
 | Nothing to show yet | Empty |
 | Confirm something destructive | AlertDialog |
 | Short hint on a control | Tooltip |
+| A few related controls or details beside a trigger | Popover |
+| Several actions behind one button | DropdownMenu |
+| Detail beside the page, without leaving it | Sheet |
+| Finding and running a command by typing | Command |
+| A passing note about something that happened | Sonner |
+| Comparing records across columns | Table |
+| Holding the shape of loading content | Skeleton |
+| A wait with no known length | Spinner |
+| Showing who or what is acting | Avatar |
+| Sections opened in place | Accordion |
 
 ## Content
 Say what the agent will do, what it affects and whether it can be undone. For example: "Delete 12 draft records. This can't be undone."

@@ -49,7 +49,7 @@ const line=(k,v)=>`  --${k}: ${v};`;
 const decl=x=>{const v=x.node.$value,n=cssName(x.path);
  if(x.type==='typography'){return [['family','fontFamily'],['size','fontSize'],['weight','fontWeight'],['tracking','letterSpacing'],['leading','lineHeight']].map(([s,key])=>line(`${n}-${s}`,ref(v[key])))}
  if(x.type==='transition') return [line(n,`${ref(v.duration)} ${ref(v.timingFunction)}`)];
- return [line(n,isRef(v)?ref(v):x.path[0]==='text'||(x.path[0]==='size'&&/^(control|icon|switch|textarea|listbox|tile|chip-min|narrow)/.test(x.path[1]))?v.value/16+'rem':fmt[x.type](v))]};
+ return [line(n,isRef(v)?ref(v):x.path[0]==='text'||(x.path[0]==='size'&&/^(control|icon|switch|textarea|listbox|tile|chip-min|narrow|avatar)/.test(x.path[1]))?v.value/16+'rem':fmt[x.type](v))]};
 const prims=all.filter(x=>!['semantic','component'].includes(x.path[0]));
 const upper=all.filter(x=>x.path[0]==='component'||(x.path[0]==='semantic'&&!['light','dark'].includes(x.path[1])));
 const mode=m=>all.filter(x=>x.path[0]==='semantic'&&x.path[1]===m);
